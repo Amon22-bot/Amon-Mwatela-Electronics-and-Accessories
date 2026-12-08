@@ -2040,7 +2040,7 @@ button {
 
     width: 100%;
 
-    padding: 10px 6px 12px 12px;
+    padding: 10px 6px 6px 6px;
 
     background: #ffb800;
 
@@ -2163,7 +2163,7 @@ button {
 
     background: #ffffff;
 
-    border: none;
+    border: 1px #8e8e8e;
     border-radius: 8px;
 
     overflow: hidden;
