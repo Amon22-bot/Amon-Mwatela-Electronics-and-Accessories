@@ -3151,7 +3151,7 @@ button {
 
     border-radius: 18px;
 
-    padding: 10px 0px 12px 12px;
+    padding: 10px 6px 12px 12px;
 
     overflow: hidden;
 }
@@ -4437,7 +4437,7 @@ button {
 
     background: #b81104;
 
-    padding: 10px 0px 12px 12px;
+    padding: 10px 6px 12px 12px;
 
     border-radius: 18px;
 
@@ -4478,7 +4478,7 @@ button {
 
     color: #FFFFFF;
 
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Roboto';
 
     font-size: 25px;
     font-weight: 800;
