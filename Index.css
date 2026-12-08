@@ -3151,7 +3151,7 @@ button {
 
     border-radius: 18px;
 
-    padding: 10px 6px 6px 6px;
+    padding: 10px 0px 12px 12px;
 
     overflow: hidden;
 }
@@ -3170,7 +3170,7 @@ button {
 
     margin-bottom: 12px;
 
-    gap: 10px;
+    gap: 8px;
 }
 
 
