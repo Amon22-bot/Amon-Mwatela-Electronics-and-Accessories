@@ -2040,7 +2040,7 @@ button {
 
     width: 100%;
 
-    padding: 10px 0 12px 12px;
+    padding: 10px 6px 12px 12px;
 
     background: #ffb800;
 
@@ -2069,7 +2069,7 @@ button {
 
     color: #ffffff;
 
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Roboto';
     font-size: 25px;
     font-weight: 800;
 
@@ -2091,7 +2091,7 @@ button {
 
     color: #ffffff;
 
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Roboto';
     font-size: 13px;
     font-weight: 500;
 
