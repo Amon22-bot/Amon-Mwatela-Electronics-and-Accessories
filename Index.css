@@ -2040,7 +2040,7 @@ button {
 
     width: 100%;
 
-    padding: 10px 6px 6px 6px;
+    padding: 10px 6px 12px 12px;
 
     background: #ffb800;
 
@@ -2128,7 +2128,7 @@ button {
     display: flex;
     flex-wrap: nowrap;
 
-    gap: 10px;
+    gap: 6px;
 
     width: 100%;
 
