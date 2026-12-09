@@ -4437,7 +4437,7 @@ button {
 
     background: #b81104;
 
-    padding: 10px 6px 12px 12px;
+    padding: 10px 0px 12px 12px;
 
     border-radius: 18px;
 
@@ -4458,7 +4458,7 @@ button {
 
     margin-bottom: 12px;
 
-    gap: 10px;
+    gap: 8px;
 }
 
 .new-arrivals-heading {
@@ -6053,7 +6053,7 @@ button {
 
     margin-bottom: 12px;
 
-    gap: 10px;
+    gap: 8px;
 }
 
 
@@ -7158,7 +7158,7 @@ button {
 
     width: 100%;
 
-    gap: 10px;
+    gap: 8px;
 
     margin-bottom: 12px;
 }
@@ -8285,7 +8285,7 @@ button {
 
     width: 100%;
 
-    gap: 10px;
+    gap: 8px;
 
     margin-bottom: 12px;
 }
@@ -8429,7 +8429,7 @@ button {
 
     background: #ffffff;
 
-    border: none;
+    border: 1px #e8e8e8;
     border-radius: 8px;
 
     scroll-snap-align: start;
@@ -9303,7 +9303,7 @@ button {
 
     width: 100%;
 
-    gap: 10px;
+    gap: 8px;
 
     margin-bottom: 12px;
 }
@@ -9451,7 +9451,7 @@ button {
 
     background: transparent;
 
-    border: none;
+    border: 1px #e8e8e8;
     border-radius: 8px;
 
     scroll-snap-align: start;
@@ -10330,7 +10330,7 @@ button {
     justify-content: space-between;
     align-items: center;
 
-    gap: 10px;
+    gap: 8px;
 
     margin-bottom: 12px;
 }
@@ -10449,7 +10449,7 @@ button {
 
     background: transparent;
 
-    border: none;
+    border: 1px #e8e8e8;
     border-radius: 8px;
 
     scroll-snap-align: start;
