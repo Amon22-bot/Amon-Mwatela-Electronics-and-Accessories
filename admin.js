@@ -1,3 +1,4 @@
+
 "use strict";
 
 /* =========================================
@@ -1135,13 +1136,27 @@ function renderProducts() {
 
         const stockText = document.createElement("p");
 
-        stockText.textContent =
-            `Stock: ${
+        const hasRecordedStockQuantity =
+            product.stockQuantity !== null &&
+            product.stockQuantity !== undefined &&
+            product.stockQuantity !== "" &&
+            Number.isSafeInteger(Number(product.stockQuantity)) &&
+            Number(product.stockQuantity) >= 0;
+
+        if (hasRecordedStockQuantity) {
+            const quantity = Number(product.stockQuantity);
+
+            stockText.textContent =
+                `Available stock: ${quantity} unit${quantity === 1 ? "" : "s"}`;
+
+        } else {
+            const isOutOfStock =
                 product.inStock === false ||
-                product.stockStatus === "out-of-stock"
-                    ? "Out of stock"
-                    : "In stock"
-            }`;
+                product.stockStatus === "out-of-stock";
+
+            stockText.textContent =
+                `Available stock: Not recorded (Legacy status: ${isOutOfStock ? "Out of stock" : "In stock"})`;
+        }
 
         information.append(
             title,
@@ -1458,6 +1473,18 @@ function startProductEdit(product) {
             ? "false"
             : "true";
 
+    // Populate the recorded physical stock quantity.
+    // Leave it blank when the product has no recorded quantity.
+    const stockQuantityInput = $("#stockQuantity");
+
+    if (stockQuantityInput) {
+        stockQuantityInput.value =
+            product.stockQuantity !== null &&
+            product.stockQuantity !== undefined
+                ? product.stockQuantity
+                : "";
+    }
+
     $("#productBrand").value =
         product.brand || "";
 
@@ -1686,6 +1713,7 @@ function buildProductFormData({
     placements,
     collections,
     inStock,
+    stockQuantity,
     brand,
     model,
     colors,
@@ -1726,6 +1754,15 @@ function buildProductFormData({
         formData,
         "inStock",
         String(inStock)
+    );
+
+    // Include the quantity even when blank.
+    // On an update, a blank value tells the backend
+    // to preserve the existing physical stock quantity.
+    appendFormData(
+        formData,
+        "stockQuantity",
+        stockQuantity
     );
 
     appendFormData(formData, "brand", brand);
@@ -1788,6 +1825,28 @@ if (productForm) {
 
         const sellingPriceRaw =
             $("#sellingPrice")?.value.trim() || "";
+
+        const stockQuantityRaw =
+            $("#stockQuantity")?.value.trim() || "";
+
+        // Validate physical stock quantity when provided.
+        if (stockQuantityRaw !== "") {
+            const quantity = Number(stockQuantityRaw);
+
+            if (
+                !/^\d+$/.test(stockQuantityRaw) ||
+                !Number.isSafeInteger(quantity) ||
+                quantity < 0
+            ) {
+                showMessage(
+                    uploadMessage,
+                    "Available stock quantity must be a whole number greater than or equal to zero.",
+                    "error"
+                );
+
+                return;
+            }
+        }
 
         const priceError = validateProductPrices(
             originalPriceRaw,
@@ -1917,8 +1976,14 @@ if (productForm) {
             placements,
             collections,
 
+            // A supplied quantity is authoritative.
+            // If quantity is blank, use the legacy stock selector.
             inStock:
-                $("#stockStatus")?.value === "true",
+                stockQuantityRaw !== ""
+                    ? Number(stockQuantityRaw) > 0
+                    : $("#stockStatus")?.value === "true",
+
+            stockQuantity: stockQuantityRaw,
 
             brand:
                 $("#productBrand")?.value.trim() || "",
