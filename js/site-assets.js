@@ -1,3 +1,4 @@
+
 /* =========================================================
    AM ELECTRONICS AND ACCESSORIES
    CENTRAL WEBSITE IMAGE LOADER
@@ -6,10 +7,13 @@
 
    Manages:
    1. Website logo
-   2. Homepage hero slides
-   3. Homepage category-circle images
+   2. Homepage desktop/tablet hero slides
+   3. Homepage mobile hero slides
+   4. Homepage category-circle images
 
    Original website images remain as fallbacks.
+
+   Desktop/tablet and mobile images are managed independently.
 ========================================================= */
 
 "use strict";
@@ -78,30 +82,98 @@ async function loadWebsiteAssets() {
 
         /* =============================================
            HOMEPAGE HERO SLIDES
+
+           Desktop/tablet:
+           hero-slide-1 through hero-slide-5
+
+           Mobile:
+           hero-slide-1-mobile through
+           hero-slide-5-mobile
         ============================================= */
 
         const heroSlides = [
-            "hero-slide-1",
-            "hero-slide-2",
-            "hero-slide-3",
-            "hero-slide-4",
-            "hero-slide-5"
+            1,
+            2,
+            3,
+            4,
+            5
         ];
 
-        document
-            .querySelectorAll(".hero-slide img")
-            .forEach((image, index) => {
+        const heroElements = document.querySelectorAll(
+            ".hero-slide"
+        );
 
-                const assetKey = heroSlides[index];
+        heroElements.forEach((slide, index) => {
 
-                if (assetKey) {
-                    updateImage(
-                        image,
-                        assets[assetKey]
+            const slideNumber = heroSlides[index];
+
+            if (!slideNumber) return;
+
+            const picture = slide.querySelector("picture");
+
+            const image = picture
+                ? picture.querySelector("img")
+                : slide.querySelector("img");
+
+            const mobileSource = picture
+                ? picture.querySelector(
+                    'source[media*="max-width"]'
+                )
+                : null;
+
+
+            /* -----------------------------------------
+               DESKTOP AND TABLET IMAGE
+            ----------------------------------------- */
+
+            const desktopAssetKey =
+                `hero-slide-${slideNumber}`;
+
+            if (image) {
+
+                updateImage(
+                    image,
+                    assets[desktopAssetKey]
+                );
+
+                // Give the first hero image priority.
+                if (index === 0) {
+
+                    image.setAttribute(
+                        "fetchpriority",
+                        "high"
                     );
+
+                    image.setAttribute(
+                        "loading",
+                        "eager"
+                    );
+
                 }
 
-            });
+            }
+
+
+            /* -----------------------------------------
+               MOBILE IMAGE
+            ----------------------------------------- */
+
+            const mobileAssetKey =
+                `hero-slide-${slideNumber}-mobile`;
+
+            if (
+                mobileSource &&
+                assets[mobileAssetKey]
+            ) {
+
+                updatePictureSource(
+                    mobileSource,
+                    assets[mobileAssetKey]
+                );
+
+            }
+
+        });
 
 
         /* =============================================
@@ -125,10 +197,12 @@ async function loadWebsiteAssets() {
                 const assetKey = categoryKeys[index];
 
                 if (assetKey) {
+
                     updateImage(
                         image,
                         assets[assetKey]
                     );
+
                 }
 
             });
@@ -151,7 +225,71 @@ async function loadWebsiteAssets() {
 
 
 /* =========================================================
-   3. UPDATE IMAGE
+   3. UPDATE PICTURE SOURCE
+
+   Updates mobile images inside HTML <picture> elements.
+
+   Preserves the original mobile image as a fallback.
+========================================================= */
+
+function updatePictureSource(source, asset) {
+
+    if (!source || !asset) return;
+
+
+    // Extract image URL.
+
+    const imageUrl = typeof asset === "string"
+        ? asset
+        : asset.url;
+
+    if (!imageUrl || typeof imageUrl !== "string") {
+        return;
+    }
+
+
+    // Preserve original mobile image.
+
+    if (!source.dataset.originalSrcset) {
+
+        source.dataset.originalSrcset =
+            source.getAttribute("srcset") || "";
+
+    }
+
+
+    // Convert relative paths into absolute backend URLs.
+
+    const API_BASE = String(
+        window.AM_API_BASE_URL || ""
+    ).replace(/\/+$/, "");
+
+    let finalUrl = imageUrl;
+
+    if (
+        !/^https?:\/\//i.test(finalUrl) &&
+        !finalUrl.startsWith("data:") &&
+        !finalUrl.startsWith("blob:")
+    ) {
+
+        finalUrl =
+            `${API_BASE}/${finalUrl.replace(/^\/+/, "")}`;
+
+    }
+
+
+    // Update the mobile source.
+
+    source.setAttribute(
+        "srcset",
+        finalUrl
+    );
+
+}
+
+
+/* =========================================================
+   4. UPDATE IMAGE
 
    Supports:
    - Backend asset objects
