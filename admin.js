@@ -1,3 +1,4 @@
+
 "use strict";
 
 /* =========================================
@@ -1850,33 +1851,65 @@ const ASSET_GROUPS = [
     },
 
     {
-        title: "Homepage Hero Slides",
-        description: "Manage your five rotating homepage banner images.",
+        title: "Desktop & Tablet Hero Slides",
+        description: "Manage the five homepage banner images displayed on desktop and tablet screens.",
         items: [
             {
                 key: "hero-slide-1",
-                name: "Hero slide 1",
-                help: "Recommended size: 1400 × 400."
+                name: "Desktop & Tablet Hero Slide 1",
+                help: "Recommended size: 1230 × 350."
             },
             {
                 key: "hero-slide-2",
-                name: "Hero slide 2",
-                help: "Recommended size: 1400 × 400."
+                name: "Desktop & Tablet Hero Slide 2",
+                help: "Recommended size: 1230 × 350."
             },
             {
                 key: "hero-slide-3",
-                name: "Hero slide 3",
-                help: "Recommended size: 1400 × 400."
+                name: "Desktop & Tablet Hero Slide 3",
+                help: "Recommended size: 1230 × 350."
             },
             {
                 key: "hero-slide-4",
-                name: "Hero slide 4",
-                help: "Recommended size: 1400 × 400."
+                name: "Desktop & Tablet Hero Slide 4",
+                help: "Recommended size: 1230 × 350."
             },
             {
                 key: "hero-slide-5",
-                name: "Hero slide 5",
-                help: "Recommended size: 1400 × 400."
+                name: "Desktop & Tablet Hero Slide 5",
+                help: "Recommended size: 1230 × 350."
+            }
+        ]
+    },
+
+    {
+        title: "Mobile Hero Slides",
+        description: "Manage the five separate homepage banner images displayed on mobile phones. These images can be replaced independently of desktop and tablet images.",
+        items: [
+            {
+                key: "hero-slide-1-mobile",
+                name: "Mobile Hero Slide 1",
+                help: "Recommended size: 363 × 230."
+            },
+            {
+                key: "hero-slide-2-mobile",
+                name: "Mobile Hero Slide 2",
+                help: "Recommended size: 363 × 230."
+            },
+            {
+                key: "hero-slide-3-mobile",
+                name: "Mobile Hero Slide 3",
+                help: "Recommended size: 363 × 230."
+            },
+            {
+                key: "hero-slide-4-mobile",
+                name: "Mobile Hero Slide 4",
+                help: "Recommended size: 363 × 230."
+            },
+            {
+                key: "hero-slide-5-mobile",
+                name: "Mobile Hero Slide 5",
+                help: "Recommended size: 363 × 230."
             }
         ]
     },
@@ -2082,7 +2115,8 @@ function getSiteAssetType(key) {
         return "logo";
     }
 
-    if (/^hero-slide-[1-5]$/.test(key)) {
+    // Supports both desktop/tablet and mobile hero images.
+    if (/^hero-slide-[1-5](-mobile)?$/.test(key)) {
         return "hero";
     }
 
