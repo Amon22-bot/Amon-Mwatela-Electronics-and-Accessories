@@ -1,4 +1,3 @@
-
 "use strict";
 
 /* =========================================
@@ -154,14 +153,11 @@ function getProductId(product) {
 }
 
 function parseArray(value) {
-    if (Array.isArray(value)) {
-        return value;
-    }
+    if (Array.isArray(value)) return value;
 
     if (typeof value === "string") {
         try {
             const parsed = JSON.parse(value);
-
             return Array.isArray(parsed) ? parsed : [];
         } catch {
             return [];
@@ -223,7 +219,6 @@ if (loginForm) {
                 "Enter your admin password.",
                 "error"
             );
-
             return;
         }
 
@@ -233,11 +228,9 @@ if (loginForm) {
         try {
             const response = await fetch(`${ORDERS_API}/admin/login`, {
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({ password })
             });
 
@@ -263,10 +256,7 @@ if (loginForm) {
 
             adminToken = token;
 
-            sessionStorage.setItem(
-                ADMIN_TOKEN_KEY,
-                adminToken
-            );
+            sessionStorage.setItem(ADMIN_TOKEN_KEY, adminToken);
 
             loginForm.reset();
 
@@ -292,12 +282,8 @@ $("#logoutButton")?.addEventListener("click", async () => {
             method: "POST",
             headers: getAdminHeaders()
         });
-
     } catch (error) {
-        console.warn(
-            "Logout request could not be completed:",
-            error
-        );
+        console.warn("Logout request could not be completed:", error);
     }
 
     showLogin();
@@ -402,9 +388,7 @@ function getOrderItemImage(item) {
 
     if (image && typeof image === "object") {
         if (image.url) {
-            return getOrderItemImage({
-                image: image.url
-            });
+            return getOrderItemImage({ image: image.url });
         }
 
         if (image.fileId) {
@@ -419,18 +403,11 @@ function getOrderItemImage(item) {
     return "";
 }
 
-
-/* =========================================
-   ORDER PRODUCT IMAGE PLACEHOLDER
-========================================= */
-
 function createOrderImagePlaceholder() {
     const placeholder = document.createElement("div");
-
     placeholder.className = "order-item-image-placeholder";
 
     const icon = document.createElement("i");
-
     icon.className = "fa-solid fa-image";
     icon.setAttribute("aria-hidden", "true");
 
@@ -467,14 +444,11 @@ function renderOrder(order) {
         const name = item.title || item.name || "Product";
         const quantity = Number(item.quantity || 1);
         const price = Number(item.price || 0);
-
         const imageUrl = getOrderItemImage(item);
 
         return `
             <div class="order-item">
-
                 <div class="order-item-product">
-
                     ${
                         imageUrl
                             ? `
@@ -496,13 +470,11 @@ function renderOrder(order) {
                         <strong>${escapeHTML(name)}</strong>
                         <p>Quantity: ${quantity}</p>
                     </div>
-
                 </div>
 
                 <strong class="order-item-price">
                     ${money(price * quantity)}
                 </strong>
-
             </div>
         `;
     }).join("");
@@ -515,35 +487,27 @@ function renderOrder(order) {
     );
 
     const article = document.createElement("article");
-
     article.className = "order-card";
 
     article.innerHTML = `
         <div class="order-heading">
-
             <div>
                 <h3>${escapeHTML(reference)}</h3>
                 <p>Placed: ${escapeHTML(date)}</p>
             </div>
 
             <select class="order-status" aria-label="Order status">
-
                 <option value="new" ${status === "new" ? "selected" : ""}>
                     New
                 </option>
-
                 <option value="dispatched" ${status === "dispatched" ? "selected" : ""}>
                     Dispatched
                 </option>
-
             </select>
-
         </div>
 
         <div class="order-body">
-
             <div class="order-details">
-
                 <div class="order-detail">
                     <strong>Customer</strong>
                     ${escapeHTML(getCustomerName(order))}
@@ -572,40 +536,24 @@ function renderOrder(order) {
                         "Not provided"
                     )}
                 </div>
-
             </div>
 
             <div class="order-items">
-
                 ${itemHTML || "<p>No item details returned by the server.</p>"}
-
             </div>
 
             <div class="order-total">
                 <span>Order total</span>
                 <strong>${money(total)}</strong>
             </div>
-
         </div>
     `;
 
-
-    /* =====================================
-       HANDLE BROKEN PRODUCT IMAGES
-    ===================================== */
-
     article.querySelectorAll(".order-item-image").forEach(image => {
         image.addEventListener("error", () => {
-            image.replaceWith(
-                createOrderImagePlaceholder()
-            );
+            image.replaceWith(createOrderImagePlaceholder());
         });
     });
-
-
-    /* =====================================
-       ORDER STATUS UPDATE
-    ===================================== */
 
     const statusSelect = article.querySelector(".order-status");
 
@@ -616,12 +564,10 @@ function renderOrder(order) {
                 "This order does not have an ID that can be updated.",
                 "error"
             );
-
             return;
         }
 
         const newStatus = statusSelect.value;
-
         statusSelect.disabled = true;
 
         try {
@@ -629,14 +575,10 @@ function renderOrder(order) {
                 `${ORDERS_API}/admin/orders/${encodeURIComponent(orderId)}/status`,
                 {
                     method: "PATCH",
-
                     headers: {
                         "Content-Type": "application/json"
                     },
-
-                    body: JSON.stringify({
-                        status: newStatus
-                    })
+                    body: JSON.stringify({ status: newStatus })
                 }
             );
 
@@ -677,10 +619,7 @@ async function loadOrders() {
     clearMessage(ordersMessage);
 
     try {
-        const data = await apiRequest(
-            `${ORDERS_API}/admin/orders`
-        );
-
+        const data = await apiRequest(`${ORDERS_API}/admin/orders`);
         const orders = getArray(data, ["orders", "data"]);
 
         ordersList.replaceChildren();
@@ -688,7 +627,6 @@ async function loadOrders() {
         if (!orders.length) {
             ordersList.innerHTML =
                 '<p class="empty-state">No customer orders found.</p>';
-
             return;
         }
 
@@ -762,9 +700,7 @@ const SHOP_COLLECTION_VALUES = Object.keys(
 ========================================= */
 
 function getProductPlacements(product) {
-    const rawPlacements = [
-        ...parseArray(product.placements)
-    ];
+    const rawPlacements = [...parseArray(product.placements)];
 
     if (product.placement && product.placement !== "regular") {
         rawPlacements.push(product.placement);
@@ -797,35 +733,23 @@ function getProductCollections(product) {
 }
 
 function getCategoryLabel(category) {
-    return (
-        PRODUCT_CATEGORY_LABELS[category] ||
-        category ||
-        "Not specified"
-    );
+    return PRODUCT_CATEGORY_LABELS[category] || category || "Not specified";
 }
 
 function getPlacementLabels(product) {
     const placements = getProductPlacements(product);
 
-    if (!placements.length) {
-        return "None";
-    }
-
-    return placements.map(placement =>
-        HOMEPAGE_PLACEMENT_LABELS[placement]
-    ).join(", ");
+    return placements.length
+        ? placements.map(value => HOMEPAGE_PLACEMENT_LABELS[value]).join(", ")
+        : "None";
 }
 
 function getCollectionLabels(product) {
     const collections = getProductCollections(product);
 
-    if (!collections.length) {
-        return "None";
-    }
-
-    return collections.map(collection =>
-        SHOP_COLLECTION_LABELS[collection]
-    ).join(", ");
+    return collections.length
+        ? collections.map(value => SHOP_COLLECTION_LABELS[value]).join(", ")
+        : "None";
 }
 
 
@@ -834,10 +758,7 @@ function getCollectionLabels(product) {
 ========================================= */
 
 function clearProductPreviewUrls() {
-    productPreviewUrls.forEach(url => {
-        URL.revokeObjectURL(url);
-    });
-
+    productPreviewUrls.forEach(url => URL.revokeObjectURL(url));
     productPreviewUrls.clear();
 }
 
@@ -860,9 +781,7 @@ function getProductImageSource(value, fileId = "") {
     }
 
     if (value && typeof value === "object") {
-        if (value.url) {
-            return getProductImageSource(value.url);
-        }
+        if (value.url) return getProductImageSource(value.url);
 
         if (value.fileId) {
             return `${PRODUCTS_API}/image/${value.fileId}`;
@@ -919,7 +838,6 @@ function getProductImagePreviewElement() {
     if (!imageInput) return null;
 
     preview = document.createElement("div");
-
     preview.id = "productImagePreview";
     preview.className = "product-image-preview";
 
@@ -937,10 +855,8 @@ function renderProductImagePreview(images, message = "") {
 
     if (message) {
         const note = document.createElement("p");
-
         note.className = "image-preview-message";
         note.textContent = message;
-
         preview.appendChild(note);
     }
 
@@ -948,24 +864,19 @@ function renderProductImagePreview(images, message = "") {
         if (!message) {
             preview.textContent = "No product images selected.";
         }
-
         return;
     }
 
     const grid = document.createElement("div");
-
     grid.className = "product-image-preview-grid";
 
     images.forEach(item => {
         const wrapper = document.createElement("div");
-
         wrapper.className = "product-image-preview-item";
 
         const image = document.createElement("img");
-
         image.src = item.url;
         image.alt = item.alt || "Product image";
-
         image.loading = "lazy";
 
         image.onerror = () => {
@@ -980,10 +891,8 @@ function renderProductImagePreview(images, message = "") {
 }
 
 function previewExistingProductImages(product) {
-    const images = getExistingProductImages(product);
-
     renderProductImagePreview(
-        images,
+        getExistingProductImages(product),
         "Existing images will be retained unless you select replacement images."
     );
 }
@@ -995,7 +904,6 @@ function previewSelectedProductImages(files) {
 
     Array.from(files).forEach((file, index) => {
         const url = URL.createObjectURL(file);
-
         productPreviewUrls.add(url);
 
         images.push({
@@ -1027,9 +935,7 @@ async function loadProducts() {
     clearMessage(productsMessage);
 
     try {
-        const data = await apiRequest(
-            `${PRODUCTS_API}/admin/list`
-        );
+        const data = await apiRequest(`${PRODUCTS_API}/admin/list`);
 
         cachedProducts = getArray(data, ["products", "data"]);
 
@@ -1077,17 +983,12 @@ function renderProducts() {
             placements.includes(assignment) ||
             collections.includes(assignment);
 
-        return (
-            matchesScope &&
-            matchesCategory &&
-            matchesAssignment
-        );
+        return matchesScope && matchesCategory && matchesAssignment;
     });
 
     if (!filtered.length) {
         productsList.innerHTML =
             '<p class="empty-state">No products match these filters.</p>';
-
         return;
     }
 
@@ -1095,42 +996,31 @@ function renderProducts() {
         const productId = getProductId(product);
 
         const card = document.createElement("article");
-
         card.className = "product-card";
 
         const information = document.createElement("div");
-
         information.className = "product-card-information";
 
         const title = document.createElement("h3");
-
-        title.textContent =
-            product.title || product.name || "Unnamed product";
+        title.textContent = product.title || product.name || "Unnamed product";
 
         const price = document.createElement("p");
-
-        price.textContent =
-            `Selling price: ${money(product.price)}`;
+        price.textContent = `Selling price: ${money(product.price)}`;
 
         const originalPrice = document.createElement("p");
-
-        originalPrice.textContent =
-            product.originalPrice
-                ? `Original price: ${money(product.originalPrice)}`
-                : "Original price: Not specified";
+        originalPrice.textContent = product.originalPrice
+            ? `Original price: ${money(product.originalPrice)}`
+            : "Original price: Not specified";
 
         const categoryText = document.createElement("p");
-
         categoryText.textContent =
             `Actual category: ${getCategoryLabel(product.category)}`;
 
         const placementText = document.createElement("p");
-
         placementText.textContent =
             `Homepage sections: ${getPlacementLabels(product)}`;
 
         const collectionText = document.createElement("p");
-
         collectionText.textContent =
             `Shop collections: ${getCollectionLabels(product)}`;
 
@@ -1148,7 +1038,6 @@ function renderProducts() {
 
             stockText.textContent =
                 `Available stock: ${quantity} unit${quantity === 1 ? "" : "s"}`;
-
         } else {
             const isOutOfStock =
                 product.inStock === false ||
@@ -1169,11 +1058,9 @@ function renderProducts() {
         );
 
         const actions = document.createElement("div");
-
         actions.className = "product-card-actions";
 
         const editButton = document.createElement("button");
-
         editButton.type = "button";
         editButton.className = "btn primary";
         editButton.textContent = "Edit product";
@@ -1183,7 +1070,6 @@ function renderProducts() {
         });
 
         const deleteButton = document.createElement("button");
-
         deleteButton.type = "button";
         deleteButton.className = "btn danger";
         deleteButton.textContent = "Delete product";
@@ -1195,7 +1081,6 @@ function renderProducts() {
                     "This product does not have an ID.",
                     "error"
                 );
-
                 return;
             }
 
@@ -1211,9 +1096,7 @@ function renderProducts() {
             try {
                 await apiRequest(
                     `${PRODUCTS_API}/${encodeURIComponent(productId)}`,
-                    {
-                        method: "DELETE"
-                    }
+                    { method: "DELETE" }
                 );
 
                 if (editingProductId === String(productId)) {
@@ -1240,15 +1123,8 @@ function renderProducts() {
             }
         });
 
-        actions.append(
-            editButton,
-            deleteButton
-        );
-
-        card.append(
-            information,
-            actions
-        );
+        actions.append(editButton, deleteButton);
+        card.append(information, actions);
 
         productsList.appendChild(card);
     });
@@ -1256,20 +1132,9 @@ function renderProducts() {
 
 $("#refreshProducts")?.addEventListener("click", loadProducts);
 
-$("#productScopeFilter")?.addEventListener(
-    "change",
-    renderProducts
-);
-
-$("#productCategoryFilter")?.addEventListener(
-    "change",
-    renderProducts
-);
-
-$("#productAssignmentFilter")?.addEventListener(
-    "change",
-    renderProducts
-);
+$("#productScopeFilter")?.addEventListener("change", renderProducts);
+$("#productCategoryFilter")?.addEventListener("change", renderProducts);
+$("#productAssignmentFilter")?.addEventListener("change", renderProducts);
 
 
 /* =========================================
@@ -1313,9 +1178,7 @@ function commaSeparated(value) {
 function formatSpecifications(value) {
     if (Array.isArray(value)) {
         return value.map(item => {
-            if (typeof item === "string") {
-                return item;
-            }
+            if (typeof item === "string") return item;
 
             if (item && typeof item === "object") {
                 const name =
@@ -1362,9 +1225,7 @@ function setCheckboxValues(selector, values) {
 }
 
 function appendFormData(formData, key, value) {
-    if (value === undefined || value === null) {
-        return;
-    }
+    if (value === undefined || value === null) return;
 
     formData.append(key, String(value));
 }
@@ -1386,7 +1247,6 @@ function getCancelEditButton() {
     if (!actions) return null;
 
     button = document.createElement("button");
-
     button.type = "button";
     button.id = "cancelProductEditButton";
     button.className = "btn secondary";
@@ -1419,12 +1279,8 @@ function setProductFormMode(isEditing) {
         cancelButton.hidden = !isEditing;
     }
 
-    const submitButton = uploadButton;
-
-    if (submitButton) {
-        submitButton.dataset.mode = isEditing
-            ? "edit"
-            : "create";
+    if (uploadButton) {
+        uploadButton.dataset.mode = isEditing ? "edit" : "create";
     }
 }
 
@@ -1439,7 +1295,6 @@ function startProductEdit(product) {
             "This product cannot be edited because it has no ID.",
             "error"
         );
-
         return;
     }
 
@@ -1449,23 +1304,13 @@ function startProductEdit(product) {
     productForm.reset();
 
     clearProductPreviewUrls();
-
     clearMessage(uploadMessage);
 
-    $("#productTitle").value =
-        product.title || product.name || "";
-
-    $("#productCategory").value =
-        product.category || "";
-
-    $("#originalPrice").value =
-        product.originalPrice ?? "";
-
-    $("#sellingPrice").value =
-        product.price ?? "";
-
-    $("#productDescription").value =
-        product.description || "";
+    $("#productTitle").value = product.title || product.name || "";
+    $("#productCategory").value = product.category || "";
+    $("#originalPrice").value = product.originalPrice ?? "";
+    $("#sellingPrice").value = product.price ?? "";
+    $("#productDescription").value = product.description || "";
 
     $("#stockStatus").value =
         product.inStock === false ||
@@ -1473,8 +1318,6 @@ function startProductEdit(product) {
             ? "false"
             : "true";
 
-    // Populate the recorded physical stock quantity.
-    // Leave it blank when the product has no recorded quantity.
     const stockQuantityInput = $("#stockQuantity");
 
     if (stockQuantityInput) {
@@ -1485,30 +1328,22 @@ function startProductEdit(product) {
                 : "";
     }
 
-    $("#productBrand").value =
-        product.brand || "";
+    $("#productBrand").value = product.brand || "";
+    $("#productModel").value = product.model || "";
 
-    $("#productModel").value =
-        product.model || "";
+    $("#productColors").value = Array.isArray(product.colors)
+        ? product.colors.join(", ")
+        : "";
 
-    $("#productColors").value =
-        Array.isArray(product.colors)
-            ? product.colors.join(", ")
-            : "";
-
-    $("#productFeatures").value =
-        Array.isArray(product.features)
-            ? product.features.join("\n")
-            : "";
+    $("#productFeatures").value = Array.isArray(product.features)
+        ? product.features.join("\n")
+        : "";
 
     $("#productSpecifications").value =
         formatSpecifications(product.specifications);
 
-    $("#productWarranty").value =
-        product.warranty || "";
-
-    $("#detailsVerified").checked =
-        Boolean(product.detailsVerified);
+    $("#productWarranty").value = product.warranty || "";
+    $("#detailsVerified").checked = Boolean(product.detailsVerified);
 
     setCheckboxValues(
         ".homepage-placement-checkbox",
@@ -1521,16 +1356,10 @@ function startProductEdit(product) {
     );
 
     const imagePath = $("#productImagePath");
-
-    if (imagePath) {
-        imagePath.value = "";
-    }
+    if (imagePath) imagePath.value = "";
 
     const imageInput = $("#productImageFile");
-
-    if (imageInput) {
-        imageInput.value = "";
-    }
+    if (imageInput) imageInput.value = "";
 
     previewExistingProductImages(product);
 
@@ -1573,22 +1402,14 @@ function resetProductForm() {
 
     if (imagePreview) {
         imagePreview.replaceChildren();
-
-        imagePreview.textContent =
-            "No product images selected.";
+        imagePreview.textContent = "No product images selected.";
     }
 
     const imagePath = $("#productImagePath");
-
-    if (imagePath) {
-        imagePath.value = "";
-    }
+    if (imagePath) imagePath.value = "";
 
     const imageInput = $("#productImageFile");
-
-    if (imageInput) {
-        imageInput.value = "";
-    }
+    if (imageInput) imageInput.value = "";
 
     setProductFormMode(false);
 
@@ -1601,7 +1422,6 @@ const clearProductButton = productForm?.querySelector(
 
 clearProductButton?.addEventListener("click", event => {
     event.preventDefault();
-
     resetProductForm();
 });
 
@@ -1619,7 +1439,6 @@ $("#productImageFile")?.addEventListener("change", event => {
         } else {
             renderProductImagePreview([]);
         }
-
         return;
     }
 
@@ -1631,7 +1450,6 @@ $("#productImageFile")?.addEventListener("change", event => {
         );
 
         event.target.value = "";
-
         return;
     }
 
@@ -1684,10 +1502,7 @@ function validateProductPrices(originalPriceRaw, sellingPriceRaw) {
     if (originalPriceRaw !== "") {
         const originalPrice = Number(originalPriceRaw);
 
-        if (
-            !Number.isFinite(originalPrice) ||
-            originalPrice <= 0
-        ) {
+        if (!Number.isFinite(originalPrice) || originalPrice <= 0) {
             return "Original Price must be greater than zero when provided.";
         }
 
@@ -1750,15 +1565,8 @@ function buildProductFormData({
         JSON.stringify(collections)
     );
 
-    appendFormData(
-        formData,
-        "inStock",
-        String(inStock)
-    );
+    appendFormData(formData, "inStock", String(inStock));
 
-    // Include the quantity even when blank.
-    // On an update, a blank value tells the backend
-    // to preserve the existing physical stock quantity.
     appendFormData(
         formData,
         "stockQuantity",
@@ -1768,18 +1576,8 @@ function buildProductFormData({
     appendFormData(formData, "brand", brand);
     appendFormData(formData, "model", model);
 
-    appendFormData(
-        formData,
-        "colors",
-        JSON.stringify(colors)
-    );
-
-    appendFormData(
-        formData,
-        "features",
-        JSON.stringify(features)
-    );
-
+    appendFormData(formData, "colors", JSON.stringify(colors));
+    appendFormData(formData, "features", JSON.stringify(features));
     appendFormData(
         formData,
         "specifications",
@@ -1787,7 +1585,6 @@ function buildProductFormData({
     );
 
     appendFormData(formData, "warranty", warranty);
-
     appendFormData(
         formData,
         "detailsVerified",
@@ -1829,7 +1626,6 @@ if (productForm) {
         const stockQuantityRaw =
             $("#stockQuantity")?.value.trim() || "";
 
-        // Validate physical stock quantity when provided.
         if (stockQuantityRaw !== "") {
             const quantity = Number(stockQuantityRaw);
 
@@ -1843,7 +1639,6 @@ if (productForm) {
                     "Available stock quantity must be a whole number greater than or equal to zero.",
                     "error"
                 );
-
                 return;
             }
         }
@@ -1854,22 +1649,12 @@ if (productForm) {
         );
 
         if (priceError) {
-            showMessage(
-                uploadMessage,
-                priceError,
-                "error"
-            );
-
+            showMessage(uploadMessage, priceError, "error");
             return;
         }
 
         if (!title) {
-            showMessage(
-                uploadMessage,
-                "Enter a product name.",
-                "error"
-            );
-
+            showMessage(uploadMessage, "Enter a product name.", "error");
             return;
         }
 
@@ -1879,7 +1664,6 @@ if (productForm) {
                 "Select the actual product category.",
                 "error"
             );
-
             return;
         }
 
@@ -1889,7 +1673,6 @@ if (productForm) {
                 "The selected product category is not valid.",
                 "error"
             );
-
             return;
         }
 
@@ -1911,7 +1694,6 @@ if (productForm) {
                 `Invalid homepage placement: ${invalidPlacement}`,
                 "error"
             );
-
             return;
         }
 
@@ -1925,7 +1707,6 @@ if (productForm) {
                 `Invalid Shop collection: ${invalidCollection}`,
                 "error"
             );
-
             return;
         }
 
@@ -1936,38 +1717,26 @@ if (productForm) {
         const imageError = validateProductImages(files);
 
         if (imageError) {
-            showMessage(
-                uploadMessage,
-                imageError,
-                "error"
-            );
-
+            showMessage(uploadMessage, imageError, "error");
             return;
         }
 
         const imagePath =
             $("#productImagePath")?.value.trim() || "";
 
-        if (
-            !editingProductId &&
-            !files.length &&
-            !imagePath
-        ) {
+        if (!editingProductId && !files.length && !imagePath) {
             showMessage(
                 uploadMessage,
                 "Choose at least one product image or enter an image path.",
                 "error"
             );
-
             return;
         }
 
         const productData = {
             title,
             category,
-
             price: Number(sellingPriceRaw),
-
             originalPrice: originalPriceRaw,
 
             description:
@@ -1976,8 +1745,6 @@ if (productForm) {
             placements,
             collections,
 
-            // A supplied quantity is authoritative.
-            // If quantity is blank, use the legacy stock selector.
             inStock:
                 stockQuantityRaw !== ""
                     ? Number(stockQuantityRaw) > 0
@@ -1985,29 +1752,22 @@ if (productForm) {
 
             stockQuantity: stockQuantityRaw,
 
-            brand:
-                $("#productBrand")?.value.trim() || "",
+            brand: $("#productBrand")?.value.trim() || "",
+            model: $("#productModel")?.value.trim() || "",
 
-            model:
-                $("#productModel")?.value.trim() || "",
+            colors: commaSeparated($("#productColors")?.value),
 
-            colors:
-                commaSeparated($("#productColors")?.value),
+            features: linesToArray(
+                $("#productFeatures")?.value,
+                12
+            ),
 
-            features:
-                linesToArray(
-                    $("#productFeatures")?.value,
-                    12
-                ),
+            specifications: linesToArray(
+                $("#productSpecifications")?.value,
+                20
+            ),
 
-            specifications:
-                linesToArray(
-                    $("#productSpecifications")?.value,
-                    20
-                ),
-
-            warranty:
-                $("#productWarranty")?.value.trim() || "",
+            warranty: $("#productWarranty")?.value.trim() || "",
 
             detailsVerified:
                 $("#detailsVerified")?.checked || false,
@@ -2028,7 +1788,6 @@ if (productForm) {
 
         if (uploadButton) {
             uploadButton.disabled = true;
-
             uploadButton.textContent = isEditing
                 ? "Updating..."
                 : "Uploading...";
@@ -2080,10 +1839,7 @@ if (productForm) {
 const ASSET_GROUPS = [
     {
         title: "Website Logo",
-
-        description:
-            "Upload or replace your main website logo.",
-
+        description: "Upload or replace your main website logo.",
         items: [
             {
                 key: "website-logo",
@@ -2095,10 +1851,7 @@ const ASSET_GROUPS = [
 
     {
         title: "Homepage Hero Slides",
-
-        description:
-            "Manage your five rotating homepage banner images.",
-
+        description: "Manage your five rotating homepage banner images.",
         items: [
             {
                 key: "hero-slide-1",
@@ -2130,10 +1883,7 @@ const ASSET_GROUPS = [
 
     {
         title: "Circular Category Images",
-
-        description:
-            "Replace the images displayed in your five homepage category circles.",
-
+        description: "Replace the images displayed in your five homepage category circles.",
         items: [
             {
                 key: "category-gaming",
@@ -2165,10 +1915,7 @@ const ASSET_GROUPS = [
 
     {
         title: "Shop Collection Slides",
-
-        description:
-            "Manage the five promotional image slides used for the Shop collections.",
-
+        description: "Manage the five promotional image slides used for the Shop collections.",
         items: [
             {
                 key: "collection-trending",
@@ -2205,10 +1952,7 @@ const ASSET_GROUPS = [
 ========================================= */
 
 function clearAdminPreviewUrls() {
-    adminPreviewUrls.forEach(url => {
-        URL.revokeObjectURL(url);
-    });
-
+    adminPreviewUrls.forEach(url => URL.revokeObjectURL(url));
     adminPreviewUrls.clear();
 }
 
@@ -2224,7 +1968,6 @@ function getSiteAssetUrl(value) {
 
     if (typeof value === "string") {
         url = value;
-
     } else if (typeof value === "object") {
         url =
             value.url ||
@@ -2273,7 +2016,6 @@ async function fetchAdminImagePreview(value) {
 
     const response = await fetch(imageUrl, {
         method: "GET",
-
         headers: {
             Authorization: `Bearer ${adminToken}`
         }
@@ -2296,13 +2038,10 @@ async function fetchAdminImagePreview(value) {
     const blob = await response.blob();
 
     if (!blob.type.startsWith("image/")) {
-        throw new Error(
-            "The server did not return a valid image."
-        );
+        throw new Error("The server did not return a valid image.");
     }
 
     const objectUrl = URL.createObjectURL(blob);
-
     adminPreviewUrls.add(objectUrl);
 
     return objectUrl;
@@ -2399,25 +2138,25 @@ async function deleteSiteAsset(key) {
    WEBSITE IMAGE VALIDATION
 ========================================= */
 
-const ALLOWED_SITE_ASSET_TYPES = [
+const ALLOWED_SITE_IMAGE_TYPES = [
     "image/png",
     "image/jpeg",
     "image/webp",
     "image/gif"
 ];
 
-const MAX_SITE_ASSET_SIZE = 5 * 1024 * 1024;
+const MAX_SITE_IMAGE_SIZE = 5 * 1024 * 1024;
 
-function validateSiteAsset(file) {
+function validateSiteAssetFile(file) {
     if (!file) {
-        return "Choose an image first.";
+        return "Choose an image before uploading.";
     }
 
-    if (!ALLOWED_SITE_ASSET_TYPES.includes(file.type)) {
+    if (!ALLOWED_SITE_IMAGE_TYPES.includes(file.type)) {
         return "Please select a PNG, JPG, WEBP or GIF image.";
     }
 
-    if (file.size > MAX_SITE_ASSET_SIZE) {
+    if (file.size > MAX_SITE_IMAGE_SIZE) {
         return "The image must be 5 MB or smaller.";
     }
 
@@ -2427,52 +2166,45 @@ function validateSiteAsset(file) {
 
 /* =========================================
    CREATE WEBSITE IMAGE CARD
-   WITH SEPARATE UPLOAD BUTTON
+   WITH A SEPARATE UPLOAD BUTTON
 ========================================= */
 
 function createAssetCard(asset, currentAssets) {
     const card = document.createElement("div");
-
     card.className = "asset-card";
 
     const preview = document.createElement("div");
-
     preview.className = "asset-preview";
 
     const currentAsset = currentAssets[asset.key];
-
     const currentImage = getSiteAssetUrl(currentAsset);
-
     const hasReplacement = Boolean(currentImage);
 
     const title = document.createElement("h4");
-
     title.textContent = asset.name;
 
     const fileInput = document.createElement("input");
-
     fileInput.type = "file";
     fileInput.accept = "image/png,image/jpeg,image/webp,image/gif";
+    fileInput.setAttribute("aria-label", `Choose ${asset.name}`);
 
-    fileInput.setAttribute(
-        "aria-label",
-        `Choose an image for ${asset.name}`
-    );
+    const help = document.createElement("small");
+    help.textContent = asset.help;
+
+    const status = document.createElement("div");
+    status.className = "asset-status";
 
     const uploadButton = document.createElement("button");
-
     uploadButton.type = "button";
     uploadButton.className = "btn primary";
     uploadButton.textContent = "Upload Image";
     uploadButton.disabled = true;
 
-    const help = document.createElement("small");
-
-    help.textContent = `${asset.help} Maximum file size: 5 MB.`;
-
-    const status = document.createElement("div");
-
-    status.className = "asset-status";
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "btn danger";
+    removeButton.textContent = "Restore original image";
+    removeButton.hidden = !hasReplacement;
 
     if (hasReplacement) {
         status.textContent = currentAsset.isActive === false
@@ -2486,23 +2218,18 @@ function createAssetCard(asset, currentAssets) {
                 if (!preview.isConnected) return;
 
                 const image = document.createElement("img");
-
                 image.src = previewUrl;
-
-                image.alt =
-                    currentAsset.altText || asset.name;
+                image.alt = currentAsset.altText || asset.name;
 
                 image.onerror = () => {
-                    preview.textContent =
-                        "Image preview unavailable";
+                    preview.textContent = "Image preview unavailable";
                 };
 
                 preview.replaceChildren(image);
             })
             .catch(error => {
                 if (preview.isConnected) {
-                    preview.textContent =
-                        "Image preview unavailable";
+                    preview.textContent = "Image preview unavailable";
                 }
 
                 console.warn(
@@ -2512,40 +2239,32 @@ function createAssetCard(asset, currentAssets) {
             });
 
     } else {
-        preview.textContent =
-            "Using original website image";
+        preview.textContent = "Using original website image";
 
         status.textContent =
             "No replacement uploaded. The original image is being used.";
     }
 
-    const removeButton = document.createElement("button");
-
-    removeButton.type = "button";
-    removeButton.className = "btn danger";
-    removeButton.textContent = "Restore original image";
-    removeButton.hidden = !hasReplacement;
-
 
     /* =====================================
-       IMAGE FILE SELECTION
+       FILE SELECTION
        DOES NOT UPLOAD AUTOMATICALLY
     ===================================== */
 
     fileInput.addEventListener("change", () => {
-        const file = fileInput.files[0];
+        const file = fileInput.files?.[0];
 
-        uploadButton.disabled = true;
+        clearMessage($("#assetsMessage"));
 
         if (!file) {
+            uploadButton.disabled = true;
             status.textContent = hasReplacement
-                ? "Current replacement image is still active."
+                ? "A replacement image is currently active."
                 : "No replacement uploaded. The original image is being used.";
-
             return;
         }
 
-        const validationError = validateSiteAsset(file);
+        const validationError = validateSiteAssetFile(file);
 
         if (validationError) {
             showMessage(
@@ -2554,30 +2273,32 @@ function createAssetCard(asset, currentAssets) {
                 "error"
             );
 
-            status.textContent = validationError;
-
             fileInput.value = "";
-
+            uploadButton.disabled = true;
             return;
         }
 
-        clearMessage($("#assetsMessage"));
-
         uploadButton.disabled = false;
 
-        status.textContent =
-            `Selected: ${file.name}. Click Upload Image to save it.`;
+        status.textContent = `Selected: ${file.name}. Click Upload Image to continue.`;
+
+        showMessage(
+            $("#assetsMessage"),
+            `${file.name} is ready to upload.`,
+            "info"
+        );
     });
 
 
     /* =====================================
-       UPLOAD BUTTON EVENT
+       UPLOAD BUTTON
+       UPLOADS ONLY WHEN CLICKED
     ===================================== */
 
     uploadButton.addEventListener("click", async () => {
-        const file = fileInput.files[0];
+        const file = fileInput.files?.[0];
 
-        const validationError = validateSiteAsset(file);
+        const validationError = validateSiteAssetFile(file);
 
         if (validationError) {
             showMessage(
@@ -2586,6 +2307,7 @@ function createAssetCard(asset, currentAssets) {
                 "error"
             );
 
+            uploadButton.disabled = true;
             return;
         }
 
@@ -2594,7 +2316,6 @@ function createAssetCard(asset, currentAssets) {
         removeButton.disabled = true;
 
         uploadButton.textContent = "Uploading...";
-
         status.textContent = "Uploading image...";
 
         showMessage(
@@ -2615,20 +2336,17 @@ function createAssetCard(asset, currentAssets) {
             await loadWebsiteAssets();
 
         } catch (error) {
-            const errorMessage = getErrorMessage(error);
-
-            status.textContent = errorMessage;
+            status.textContent = getErrorMessage(error);
 
             showMessage(
                 $("#assetsMessage"),
-                errorMessage,
+                getErrorMessage(error),
                 "error"
             );
 
-            uploadButton.disabled = false;
             fileInput.disabled = false;
             removeButton.disabled = false;
-
+            uploadButton.disabled = false;
             uploadButton.textContent = "Upload Image";
         }
     });
@@ -2678,7 +2396,7 @@ function createAssetCard(asset, currentAssets) {
             removeButton.disabled = false;
             fileInput.disabled = false;
 
-            uploadButton.disabled = !fileInput.files.length;
+            uploadButton.disabled = !fileInput.files?.length;
 
             status.textContent = getErrorMessage(error);
         }
@@ -2688,8 +2406,8 @@ function createAssetCard(asset, currentAssets) {
         preview,
         title,
         fileInput,
-        uploadButton,
         help,
+        uploadButton,
         status,
         removeButton
     );
@@ -2704,14 +2422,12 @@ function createAssetCard(asset, currentAssets) {
 
 async function loadWebsiteAssets() {
     const manager = $("#assetManager");
-
     const message = $("#assetsMessage");
 
     if (!manager) {
         console.error(
             "Website image manager container #assetManager was not found."
         );
-
         return;
     }
 
@@ -2730,27 +2446,19 @@ async function loadWebsiteAssets() {
 
         for (const group of ASSET_GROUPS) {
             const groupElement = document.createElement("div");
-
             groupElement.className = "asset-group";
 
             const heading = document.createElement("h3");
-
             heading.textContent = group.title;
 
             const description = document.createElement("p");
-
             description.textContent = group.description;
 
             const grid = document.createElement("div");
-
             grid.className = "asset-grid";
 
             group.items.forEach(asset => {
-                const card = createAssetCard(
-                    asset,
-                    currentAssets
-                );
-
+                const card = createAssetCard(asset, currentAssets);
                 grid.appendChild(card);
             });
 
