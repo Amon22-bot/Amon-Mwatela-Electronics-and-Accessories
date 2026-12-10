@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -929,13 +930,43 @@
 
 
                 <!-- =====================================
+                     AVAILABLE STOCK QUANTITY
+                ====================================== -->
+
+                <div class="form-group">
+
+                    <label for="stockQuantity">
+                        Available Stock Quantity
+                    </label>
+
+                    <input
+                        id="stockQuantity"
+                        name="stockQuantity"
+                        type="number"
+                        min="0"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="Enter available units"
+                    >
+
+                    <small>
+                        Enter the actual physical units available.
+                        Enter 0 if the product is out of stock.
+                        Leave blank if the quantity has not yet been counted.
+                    </small>
+
+                </div>
+
+
+
+                <!-- =====================================
                      STOCK STATUS
                 ====================================== -->
 
                 <div class="form-group">
 
                     <label for="stockStatus">
-                        Stock status
+                        Legacy stock status
                     </label>
 
                     <select id="stockStatus">
@@ -949,6 +980,11 @@
                         </option>
 
                     </select>
+
+                    <small>
+                        When a stock quantity is entered, the system
+                        automatically determines the stock status.
+                    </small>
 
                 </div>
 
