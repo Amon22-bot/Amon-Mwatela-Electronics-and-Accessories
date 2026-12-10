@@ -2396,7 +2396,38 @@ async function deleteSiteAsset(key) {
 
 
 /* =========================================
+   WEBSITE IMAGE VALIDATION
+========================================= */
+
+const ALLOWED_SITE_ASSET_TYPES = [
+    "image/png",
+    "image/jpeg",
+    "image/webp",
+    "image/gif"
+];
+
+const MAX_SITE_ASSET_SIZE = 5 * 1024 * 1024;
+
+function validateSiteAsset(file) {
+    if (!file) {
+        return "Choose an image first.";
+    }
+
+    if (!ALLOWED_SITE_ASSET_TYPES.includes(file.type)) {
+        return "Please select a PNG, JPG, WEBP or GIF image.";
+    }
+
+    if (file.size > MAX_SITE_ASSET_SIZE) {
+        return "The image must be 5 MB or smaller.";
+    }
+
+    return "";
+}
+
+
+/* =========================================
    CREATE WEBSITE IMAGE CARD
+   WITH SEPARATE UPLOAD BUTTON
 ========================================= */
 
 function createAssetCard(asset, currentAssets) {
@@ -2421,18 +2452,23 @@ function createAssetCard(asset, currentAssets) {
     const fileInput = document.createElement("input");
 
     fileInput.type = "file";
-
-    fileInput.accept =
-        "image/png,image/jpeg,image/webp,image/gif";
+    fileInput.accept = "image/png,image/jpeg,image/webp,image/gif";
 
     fileInput.setAttribute(
         "aria-label",
-        `Upload ${asset.name}`
+        `Choose an image for ${asset.name}`
     );
+
+    const uploadButton = document.createElement("button");
+
+    uploadButton.type = "button";
+    uploadButton.className = "btn primary";
+    uploadButton.textContent = "Upload Image";
+    uploadButton.disabled = true;
 
     const help = document.createElement("small");
 
-    help.textContent = asset.help;
+    help.textContent = `${asset.help} Maximum file size: 5 MB.`;
 
     const status = document.createElement("div");
 
@@ -2486,56 +2522,78 @@ function createAssetCard(asset, currentAssets) {
     const removeButton = document.createElement("button");
 
     removeButton.type = "button";
-
     removeButton.className = "btn danger";
-
     removeButton.textContent = "Restore original image";
-
     removeButton.hidden = !hasReplacement;
 
 
     /* =====================================
-       UPLOAD IMAGE EVENT
+       IMAGE FILE SELECTION
+       DOES NOT UPLOAD AUTOMATICALLY
     ===================================== */
 
-    fileInput.addEventListener("change", async () => {
+    fileInput.addEventListener("change", () => {
         const file = fileInput.files[0];
 
-        if (!file) return;
+        uploadButton.disabled = true;
 
-        const allowedTypes = [
-            "image/png",
-            "image/jpeg",
-            "image/webp",
-            "image/gif"
-        ];
+        if (!file) {
+            status.textContent = hasReplacement
+                ? "Current replacement image is still active."
+                : "No replacement uploaded. The original image is being used.";
 
-        if (!allowedTypes.includes(file.type)) {
+            return;
+        }
+
+        const validationError = validateSiteAsset(file);
+
+        if (validationError) {
             showMessage(
                 $("#assetsMessage"),
-                "Please select a PNG, JPG, WEBP or GIF image.",
+                validationError,
                 "error"
             );
+
+            status.textContent = validationError;
 
             fileInput.value = "";
 
             return;
         }
 
-        if (file.size > 5 * 1024 * 1024) {
+        clearMessage($("#assetsMessage"));
+
+        uploadButton.disabled = false;
+
+        status.textContent =
+            `Selected: ${file.name}. Click Upload Image to save it.`;
+    });
+
+
+    /* =====================================
+       UPLOAD BUTTON EVENT
+    ===================================== */
+
+    uploadButton.addEventListener("click", async () => {
+        const file = fileInput.files[0];
+
+        const validationError = validateSiteAsset(file);
+
+        if (validationError) {
             showMessage(
                 $("#assetsMessage"),
-                "The image must be 5 MB or smaller.",
+                validationError,
                 "error"
             );
-
-            fileInput.value = "";
 
             return;
         }
 
+        uploadButton.disabled = true;
         fileInput.disabled = true;
         removeButton.disabled = true;
+
+        uploadButton.textContent = "Uploading...";
 
         status.textContent = "Uploading image...";
 
@@ -2557,17 +2615,21 @@ function createAssetCard(asset, currentAssets) {
             await loadWebsiteAssets();
 
         } catch (error) {
-            status.textContent = getErrorMessage(error);
+            const errorMessage = getErrorMessage(error);
+
+            status.textContent = errorMessage;
 
             showMessage(
                 $("#assetsMessage"),
-                getErrorMessage(error),
+                errorMessage,
                 "error"
             );
 
+            uploadButton.disabled = false;
             fileInput.disabled = false;
             removeButton.disabled = false;
-            fileInput.value = "";
+
+            uploadButton.textContent = "Upload Image";
         }
     });
 
@@ -2585,6 +2647,7 @@ function createAssetCard(asset, currentAssets) {
 
         removeButton.disabled = true;
         fileInput.disabled = true;
+        uploadButton.disabled = true;
 
         status.textContent = "Restoring original image...";
 
@@ -2615,6 +2678,8 @@ function createAssetCard(asset, currentAssets) {
             removeButton.disabled = false;
             fileInput.disabled = false;
 
+            uploadButton.disabled = !fileInput.files.length;
+
             status.textContent = getErrorMessage(error);
         }
     });
@@ -2623,6 +2688,7 @@ function createAssetCard(asset, currentAssets) {
         preview,
         title,
         fileInput,
+        uploadButton,
         help,
         status,
         removeButton
