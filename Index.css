@@ -4399,47 +4399,47 @@ button {
 
 
 /* =========================================================
-   1. FLASH SALE CONTAINER
+   1. MAIN SECTION
 ========================================================= */
 
 .flash-sale-section {
-    width: 93%;
-    max-width: 1400px;
+    width: 100%;
     margin: 20px auto;
-    background: #16A34A;
-    border-radius: 12px;
-    padding: 15px 15px 18px;
+    padding: 0;
     box-sizing: border-box;
-    overflow: hidden;
 }
 
 .flash-sale-container {
-    width: 100%;
+    width: 1230px;
+    max-width: 100%;
     margin: 0 auto;
+    box-sizing: border-box;
 }
 
 
 /* =========================================================
-   2. FLASH SALE HEADER
+   2. HEADER
 ========================================================= */
 
 .flash-sale-header {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
 }
 
 .flash-sale-heading {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 18px;
     min-width: 0;
 }
 
 .flash-sale-heading h2 {
-    color: #ffffff;
+    color: #222222;
     font-family: "Roboto", sans-serif;
     font-size: 21px;
     font-weight: 800;
@@ -4448,43 +4448,43 @@ button {
 }
 
 .flash-sale-heading h2 i {
+    color: #ff9800;
     margin-right: 5px;
 }
 
 .flash-sale-view-all {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    color: #ffffff;
+    gap: 6px;
+    color: #0077cc;
     font-family: "Roboto", sans-serif;
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
-    transition: opacity 0.2s ease;
 }
 
 .flash-sale-view-all:hover {
-    opacity: 0.8;
+    color: #005fa3;
 }
 
 
 /* =========================================================
-   3. COUNTDOWN TIMER
+   3. COUNTDOWN BESIDE HEADING
 ========================================================= */
 
 .flash-sale-countdown-wrapper {
     display: flex;
     align-items: center;
     gap: 8px;
+    white-space: nowrap;
 }
 
 .flash-sale-countdown-label {
-    color: #ffffff;
+    color: #333333;
     font-family: "Roboto", sans-serif;
     font-size: 11px;
     font-weight: 800;
-    white-space: nowrap;
 }
 
 .flash-sale-countdown {
@@ -4495,11 +4495,11 @@ button {
 
 .flash-sale-time-box {
     min-width: 32px;
-    height: 34px;
+    height: 32px;
     padding: 3px 5px;
-    background: #ffffff;
-    color: #16A34A;
-    border-radius: 5px;
+    background: #222222;
+    color: #ffffff;
+    border-radius: 4px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -4509,36 +4509,46 @@ button {
 
 .flash-sale-time-box span {
     font-family: "Roboto", sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
-    line-height: 15px;
+    line-height: 14px;
 }
 
 .flash-sale-time-box small {
     font-family: "Roboto", sans-serif;
     font-size: 8px;
     font-weight: 700;
-    line-height: 10px;
+    line-height: 9px;
 }
 
 .flash-sale-countdown-separator {
-    color: #ffffff;
-    font-size: 15px;
+    color: #222222;
+    font-size: 14px;
     font-weight: 800;
 }
 
 
 /* =========================================================
-   4. FLASH SALE CAROUSEL
+   4. GREEN CAROUSEL BACKGROUND
 ========================================================= */
 
 .flash-sale-carousel {
     width: 100%;
     position: relative;
+    background: #16A34A;
+    padding: 12px;
+    border-radius: 8px;
+    box-sizing: border-box;
 }
+
+
+/* =========================================================
+   5. PRODUCT TRACK
+========================================================= */
 
 .flash-sale-track {
     display: flex;
+    align-items: stretch;
     gap: 8px;
     width: 100%;
     overflow-x: auto;
@@ -4548,6 +4558,7 @@ button {
     scrollbar-width: none;
     -ms-overflow-style: none;
     padding: 0;
+    box-sizing: border-box;
 }
 
 .flash-sale-track::-webkit-scrollbar {
@@ -4556,20 +4567,19 @@ button {
 
 
 /* =========================================================
-   5. FLASH SALE PRODUCT CARD
+   6. PRODUCT CARDS
 ========================================================= */
 
 .flash-sale-card {
     flex: 0 0 calc((100% - 40px) / 6);
     min-width: 0;
     height: 320px;
-    background: #ffffff;
-    border-radius: 7px;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
+    background: #ffffff;
+    border-radius: 5px;
+    overflow: hidden;
     scroll-snap-align: start;
-    position: relative;
     box-sizing: border-box;
     text-decoration: none;
     color: inherit;
@@ -4582,7 +4592,7 @@ button {
 
 
 /* =========================================================
-   6. PRODUCT IMAGE
+   7. PRODUCT IMAGE
 ========================================================= */
 
 .flash-sale-image {
@@ -4595,16 +4605,16 @@ button {
 }
 
 .flash-sale-image img {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
     object-position: center;
 }
 
 
 /* =========================================================
-   7. FLASH SALE DISCOUNT BADGE
+   8. DISCOUNT BADGE
 ========================================================= */
 
 .flash-sale-discount-badge {
@@ -4624,19 +4634,19 @@ button {
 
 
 /* =========================================================
-   8. SOLD OUT OVERLAY
+   9. SOLD OUT INDICATOR
 ========================================================= */
 
 .flash-sale-sold-out {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.58);
     display: flex;
     align-items: center;
     justify-content: center;
+    background: rgba(0, 0, 0, 0.58);
     color: #ffffff;
     font-family: "Roboto", sans-serif;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 800;
     text-transform: uppercase;
     z-index: 3;
@@ -4644,13 +4654,13 @@ button {
 
 
 /* =========================================================
-   9. PRODUCT DETAILS
+   10. PRODUCT DETAILS
 ========================================================= */
 
 .flash-sale-details {
     height: 140px;
     min-height: 0;
-    padding: 9px 9px 8px;
+    padding: 9px;
     background: #f5f5f5;
     display: flex;
     flex-direction: column;
@@ -4687,7 +4697,7 @@ button {
 
 
 /* =========================================================
-   10. FLASH SALE STOCK INDICATOR
+   11. STOCK INFORMATION
 ========================================================= */
 
 .flash-sale-stock {
@@ -4724,7 +4734,7 @@ button {
 
 
 /* =========================================================
-   11. PRODUCT PRICE
+   12. PRICE DISPLAY
 ========================================================= */
 
 .flash-sale-price {
@@ -4755,7 +4765,7 @@ button {
 
 .flash-sale-current-price {
     width: 100%;
-    color: #0077CC;
+    color: #0077cc;
     font-family: "Roboto", sans-serif;
     font-size: 16px;
     font-weight: 800;
@@ -4764,26 +4774,7 @@ button {
 
 
 /* =========================================================
-   12. LOADING AND EMPTY STATES
-========================================================= */
-
-.flash-sale-loading,
-.flash-sale-empty {
-    width: 100%;
-    min-height: 120px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    font-family: "Roboto", sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    text-align: center;
-}
-
-
-/* =========================================================
-   13. CAROUSEL NAVIGATION ARROWS
+   13. CAROUSEL ARROWS
 ========================================================= */
 
 .flash-sale-arrow {
@@ -4808,11 +4799,11 @@ button {
 }
 
 .flash-sale-prev {
-    left: -8px;
+    left: 4px;
 }
 
 .flash-sale-next {
-    right: -8px;
+    right: 4px;
 }
 
 .flash-sale-carousel:hover .flash-sale-arrow,
@@ -4829,10 +4820,33 @@ button {
 
 
 /* =========================================================
-   14. TABLET RESPONSIVENESS
+   14. LOADING AND EMPTY STATES
+========================================================= */
+
+.flash-sale-loading,
+.flash-sale-empty {
+    width: 100%;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-family: "Roboto", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* =========================================================
+   15. TABLET
 ========================================================= */
 
 @media (min-width: 901px) and (max-width: 1024px) {
+
+    .flash-sale-container {
+        width: 96%;
+    }
 
     .flash-sale-card {
         flex-basis: calc((100% - 18px) / 4.25);
@@ -4848,10 +4862,6 @@ button {
         padding: 8px;
     }
 
-    .flash-sale-heading h2 {
-        font-size: 19px;
-    }
-
     .flash-sale-arrow {
         display: none;
     }
@@ -4859,14 +4869,17 @@ button {
 
 
 /* =========================================================
-   15. SMALL TABLET RESPONSIVENESS
+   16. SMALL TABLET
 ========================================================= */
 
 @media (min-width: 601px) and (max-width: 900px) {
 
-    .flash-sale-section {
+    .flash-sale-container {
         width: 96%;
-        padding: 13px 10px 15px;
+    }
+
+    .flash-sale-carousel {
+        padding: 10px;
     }
 
     .flash-sale-card {
@@ -4897,24 +4910,16 @@ button {
     }
 
     .flash-sale-heading {
-        gap: 12px;
+        gap: 10px;
     }
 
     .flash-sale-heading h2 {
         font-size: 17px;
     }
 
-    .flash-sale-countdown-label {
-        font-size: 9px;
-    }
-
     .flash-sale-time-box {
-        min-width: 28px;
-        height: 30px;
-    }
-
-    .flash-sale-time-box span {
-        font-size: 12px;
+        min-width: 27px;
+        height: 29px;
     }
 
     .flash-sale-arrow {
@@ -4924,25 +4929,22 @@ button {
 
 
 /* =========================================================
-   16. MOBILE RESPONSIVENESS
+   17. MOBILE
 ========================================================= */
 
 @media (max-width: 600px) {
 
-    .flash-sale-section {
+    .flash-sale-container {
         width: 100%;
-        padding: 12px 8px 14px;
-        margin: 15px auto;
-        border-radius: 0;
     }
 
     .flash-sale-header {
         gap: 8px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
     }
 
     .flash-sale-heading {
-        gap: 9px;
+        gap: 7px;
         flex-wrap: wrap;
     }
 
@@ -4950,12 +4952,8 @@ button {
         font-size: 15px;
     }
 
-    .flash-sale-view-all {
-        font-size: 12px;
-    }
-
     .flash-sale-countdown-wrapper {
-        gap: 5px;
+        gap: 4px;
     }
 
     .flash-sale-countdown-label {
@@ -4963,14 +4961,14 @@ button {
     }
 
     .flash-sale-time-box {
-        min-width: 25px;
-        height: 27px;
+        min-width: 24px;
+        height: 26px;
         padding: 2px;
     }
 
     .flash-sale-time-box span {
-        font-size: 11px;
-        line-height: 12px;
+        font-size: 10px;
+        line-height: 11px;
     }
 
     .flash-sale-time-box small {
@@ -4979,7 +4977,16 @@ button {
     }
 
     .flash-sale-countdown-separator {
+        font-size: 11px;
+    }
+
+    .flash-sale-view-all {
         font-size: 12px;
+    }
+
+    .flash-sale-carousel {
+        padding: 8px;
+        border-radius: 6px;
     }
 
     .flash-sale-card {
@@ -5029,7 +5036,7 @@ button {
 
 
 /* =========================================================
-   17. SMALL MOBILE DEVICES
+   18. SMALL MOBILE
 ========================================================= */
 
 @media (max-width: 380px) {
