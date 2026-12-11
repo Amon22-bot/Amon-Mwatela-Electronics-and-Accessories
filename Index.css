@@ -4394,32 +4394,28 @@ button {
 
 /* =========================================================
    AM ELECTRONICS AND ACCESSORIES
-   FLASH SALE SECTION STYLES
+   FLASH SALE SECTION
 ========================================================= */
 
 
 /* =========================================================
-   1. FLASH SALE SECTION
+   1. FLASH SALE CONTAINER
 ========================================================= */
 
 .flash-sale-section {
     width: 93%;
     max-width: 1400px;
-
-    margin: 25px auto;
-
-    padding: 20px;
-
-    background: #FFFFFF;
-
-    border: 1px solid #E5E7EB;
+    margin: 20px auto;
+    background: #16A34A;
     border-radius: 12px;
-
+    padding: 15px 15px 18px;
+    box-sizing: border-box;
     overflow: hidden;
 }
 
 .flash-sale-container {
     width: 100%;
+    margin: 0 auto;
 }
 
 
@@ -4429,129 +4425,133 @@ button {
 
 .flash-sale-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-
-    gap: 20px;
-
-    margin-bottom: 20px;
-    padding-bottom: 15px;
-
-    border-bottom: 1px solid #E5E7EB;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
 }
 
-.flash-sale-title h2 {
+.flash-sale-heading {
     display: flex;
     align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
 
-    gap: 9px;
-
-    color: #E53935;
-
-    font-size: 23px;
+.flash-sale-heading h2 {
+    color: #ffffff;
+    font-family: "Roboto", sans-serif;
+    font-size: 21px;
     font-weight: 800;
+    margin: 0;
+    white-space: nowrap;
 }
 
-.flash-sale-title h2 i {
-    font-size: 24px;
+.flash-sale-heading h2 i {
+    margin-right: 5px;
 }
 
-.flash-sale-title p {
-    margin-top: 5px;
+.flash-sale-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #ffffff;
+    font-family: "Roboto", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
 
-    color: #6B7280;
-
-    font-size: 13px;
+.flash-sale-view-all:hover {
+    opacity: 0.8;
 }
 
 
 /* =========================================================
-   3. COUNTDOWN
+   3. COUNTDOWN TIMER
 ========================================================= */
 
 .flash-sale-countdown-wrapper {
     display: flex;
     align-items: center;
-
-    gap: 12px;
+    gap: 8px;
 }
 
-.countdown-label {
-    color: #374151;
-
-    font-size: 12px;
+.flash-sale-countdown-label {
+    color: #ffffff;
+    font-family: "Roboto", sans-serif;
+    font-size: 11px;
     font-weight: 800;
+    white-space: nowrap;
 }
 
 .flash-sale-countdown {
     display: flex;
     align-items: center;
-
-    gap: 5px;
+    gap: 4px;
 }
 
-.countdown-box {
-    min-width: 43px;
-
-    padding: 6px 7px;
-
+.flash-sale-time-box {
+    min-width: 32px;
+    height: 34px;
+    padding: 3px 5px;
+    background: #ffffff;
+    color: #16A34A;
+    border-radius: 5px;
     display: flex;
     flex-direction: column;
     align-items: center;
-
-    background: #1F2937;
-
-    border-radius: 6px;
-
-    color: #FFFFFF;
+    justify-content: center;
+    box-sizing: border-box;
 }
 
-.countdown-box span {
-    font-size: 18px;
+.flash-sale-time-box span {
+    font-family: "Roboto", sans-serif;
+    font-size: 14px;
     font-weight: 800;
-
-    line-height: 1.2;
+    line-height: 15px;
 }
 
-.countdown-box small {
-    margin-top: 3px;
-
-    font-size: 9px;
+.flash-sale-time-box small {
+    font-family: "Roboto", sans-serif;
+    font-size: 8px;
     font-weight: 700;
+    line-height: 10px;
 }
 
-.countdown-separator {
-    color: #1F2937;
-
-    font-size: 18px;
+.flash-sale-countdown-separator {
+    color: #ffffff;
+    font-size: 15px;
     font-weight: 800;
 }
 
 
 /* =========================================================
-   4. FLASH SALE PRODUCT GRID
+   4. FLASH SALE CAROUSEL
 ========================================================= */
 
-.flash-sale-products {
+.flash-sale-carousel {
     width: 100%;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(5, minmax(0, 1fr));
-
-    gap: 12px;
+    position: relative;
 }
 
-.flash-sale-loading {
-    grid-column: 1 / -1;
+.flash-sale-track {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0;
+}
 
-    padding: 35px 15px;
-
-    color: #6B7280;
-
-    font-size: 14px;
-    text-align: center;
+.flash-sale-track::-webkit-scrollbar {
+    display: none;
 }
 
 
@@ -4560,33 +4560,24 @@ button {
 ========================================================= */
 
 .flash-sale-card {
+    flex: 0 0 calc((100% - 40px) / 6);
     min-width: 0;
-
-    position: relative;
-
+    height: 320px;
+    background: #ffffff;
+    border-radius: 7px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-
-    overflow: hidden;
-
-    background: #FFFFFF;
-
-    border: 1px solid #E5E7EB;
-    border-radius: 9px;
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        border-color 0.2s ease;
+    scroll-snap-align: start;
+    position: relative;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
 }
 
 .flash-sale-card:hover {
     transform: translateY(-3px);
-
-    border-color: #FCA5A5;
-
-    box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 
@@ -4596,255 +4587,244 @@ button {
 
 .flash-sale-image {
     width: 100%;
-    height: 175px;
-
-    position: relative;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
+    height: 180px;
+    flex-shrink: 0;
+    background: #ffffff;
     overflow: hidden;
-
-    background: #F8FAFC;
+    position: relative;
 }
 
 .flash-sale-image img {
     width: 100%;
     height: 100%;
-
     display: block;
-
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center;
 }
 
 
 /* =========================================================
-   7. DISCOUNT BADGE
+   7. FLASH SALE DISCOUNT BADGE
 ========================================================= */
 
-.flash-sale-discount {
+.flash-sale-discount-badge {
     position: absolute;
-    top: 9px;
-    left: 9px;
-
-    padding: 5px 8px;
-
-    background: #E53935;
-
-    border-radius: 4px;
-
-    color: #FFFFFF;
-
+    top: 7px;
+    left: 7px;
+    background: #ff9800;
+    color: #ffffff;
+    padding: 4px 6px;
+    border-radius: 3px;
+    font-family: "Roboto", sans-serif;
     font-size: 11px;
     font-weight: 800;
+    line-height: 1;
+    z-index: 2;
 }
 
 
 /* =========================================================
-   8. PRODUCT INFORMATION
+   8. SOLD OUT OVERLAY
 ========================================================= */
 
-.flash-sale-information {
-    flex: 1;
+.flash-sale-sold-out {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-family: "Roboto", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    text-transform: uppercase;
+    z-index: 3;
+}
 
-    min-width: 0;
 
-    padding: 11px;
+/* =========================================================
+   9. PRODUCT DETAILS
+========================================================= */
 
+.flash-sale-details {
+    height: 140px;
+    min-height: 0;
+    padding: 9px 9px 8px;
+    background: #f5f5f5;
     display: flex;
     flex-direction: column;
+    flex: 1;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 .flash-sale-name {
-    min-height: 38px;
-
-    display: -webkit-box;
-
-    overflow: hidden;
-
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-
-    color: #1F2937;
-
+    color: #222222;
+    font-family: "Roboto", sans-serif;
     font-size: 13px;
     font-weight: 600;
-
-    line-height: 1.45;
+    line-height: 17px;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-
-/* =========================================================
-   9. PRODUCT PRICES
-========================================================= */
-
-.flash-sale-prices {
-    margin-top: 10px;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 3px;
-}
-
-.flash-sale-original-price {
-    color: #9CA3AF;
-
+.flash-sale-description {
+    color: #666666;
+    font-family: "Roboto", sans-serif;
     font-size: 11px;
-
-    text-decoration: line-through;
-}
-
-.flash-sale-current-price {
-    color: #1F2937;
-
-    font-size: 17px;
-    font-weight: 800;
+    font-weight: 400;
+    line-height: 14px;
+    margin: 0 0 5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 
 /* =========================================================
-   10. STOCK PROGRESS
+   10. FLASH SALE STOCK INDICATOR
 ========================================================= */
 
 .flash-sale-stock {
-    margin-top: 12px;
+    margin-top: auto;
+    margin-bottom: 5px;
 }
 
 .flash-sale-stock-text {
-    margin-bottom: 6px;
-
     display: flex;
-    justify-content: space-between;
     align-items: center;
-
-    gap: 5px;
-
-    color: #6B7280;
-
-    font-size: 10px;
+    justify-content: space-between;
+    gap: 4px;
+    color: #555555;
+    font-family: "Roboto", sans-serif;
+    font-size: 9px;
     font-weight: 600;
+    margin-bottom: 3px;
 }
 
 .flash-sale-stock-bar {
     width: 100%;
-    height: 7px;
-
+    height: 5px;
+    background: #dddddd;
+    border-radius: 10px;
     overflow: hidden;
-
-    background: #E5E7EB;
-
-    border-radius: 20px;
 }
 
 .flash-sale-stock-progress {
     height: 100%;
-
-    background: #E53935;
-
-    border-radius: 20px;
-
+    background: #16A34A;
+    border-radius: 10px;
     transition: width 0.3s ease;
 }
 
 
 /* =========================================================
-   11. PRODUCT ACTION
+   11. PRODUCT PRICE
 ========================================================= */
 
-.flash-sale-action {
-    width: 100%;
-
+.flash-sale-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
     margin-top: auto;
-    padding-top: 12px;
 }
 
-.flash-sale-buy-button {
+.flash-sale-original-price {
+    color: #888888;
+    font-family: "Roboto", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: line-through;
+}
+
+.flash-sale-discount {
+    color: #ffffff;
+    background: #ff9800;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: "Roboto", sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.flash-sale-current-price {
     width: 100%;
-    min-height: 37px;
+    color: #0077CC;
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 19px;
+}
 
-    padding: 8px 10px;
 
+/* =========================================================
+   12. LOADING AND EMPTY STATES
+========================================================= */
+
+.flash-sale-loading,
+.flash-sale-empty {
+    width: 100%;
+    min-height: 120px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-family: "Roboto", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
 
-    gap: 6px;
 
-    background: #0077CC;
+/* =========================================================
+   13. CAROUSEL NAVIGATION ARROWS
+========================================================= */
 
+.flash-sale-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35px;
+    height: 35px;
     border: none;
-    border-radius: 6px;
-
-    color: #FFFFFF;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    text-decoration: none;
-
-    transition: background 0.2s ease;
-}
-
-.flash-sale-buy-button:hover {
-    background: #005FA3;
-}
-
-
-/* =========================================================
-   12. SOLD OUT STATE
-========================================================= */
-
-.flash-sale-card.sold-out {
-    opacity: 0.75;
-}
-
-.flash-sale-card.sold-out .flash-sale-buy-button {
-    background: #9CA3AF;
-
-    cursor: not-allowed;
-}
-
-
-/* =========================================================
-   13. VIEW ALL BUTTON
-========================================================= */
-
-.flash-sale-footer {
-    margin-top: 22px;
-
+    border-radius: 50%;
+    background: #ffffff;
+    color: #222222;
     display: flex;
-    justify-content: center;
-}
-
-.flash-sale-view-all {
-    min-height: 40px;
-
-    padding: 10px 20px;
-
-    display: inline-flex;
-    justify-content: center;
     align-items: center;
-
-    gap: 9px;
-
-    background: #0077CC;
-
-    border-radius: 6px;
-
-    color: #FFFFFF;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    text-decoration: none;
-
-    transition: background 0.2s ease;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
-.flash-sale-view-all:hover {
-    background: #005FA3;
+.flash-sale-prev {
+    left: -8px;
+}
+
+.flash-sale-next {
+    right: -8px;
+}
+
+.flash-sale-carousel:hover .flash-sale-arrow,
+.flash-sale-arrow:focus-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.flash-sale-arrow:disabled {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    cursor: default;
 }
 
 
@@ -4852,146 +4832,228 @@ button {
    14. TABLET RESPONSIVENESS
 ========================================================= */
 
-@media (max-width: 1000px) {
+@media (min-width: 901px) and (max-width: 1024px) {
 
-    .flash-sale-products {
-        grid-template-columns:
-            repeat(4, minmax(0, 1fr));
+    .flash-sale-card {
+        flex-basis: calc((100% - 18px) / 4.25);
+        height: 280px;
     }
 
     .flash-sale-image {
-        height: 155px;
+        height: 145px;
     }
 
+    .flash-sale-details {
+        height: 135px;
+        padding: 8px;
+    }
+
+    .flash-sale-heading h2 {
+        font-size: 19px;
+    }
+
+    .flash-sale-arrow {
+        display: none;
+    }
 }
 
 
 /* =========================================================
-   15. MOBILE RESPONSIVENESS
+   15. SMALL TABLET RESPONSIVENESS
 ========================================================= */
 
-@media (max-width: 650px) {
+@media (min-width: 601px) and (max-width: 900px) {
 
     .flash-sale-section {
-        width: 94%;
-
-        margin: 18px auto;
-
-        padding: 13px;
-
-        border-radius: 9px;
+        width: 96%;
+        padding: 13px 10px 15px;
     }
 
-    .flash-sale-header {
-        align-items: flex-start;
-        flex-direction: column;
-
-        gap: 13px;
-
-        margin-bottom: 14px;
-        padding-bottom: 12px;
-    }
-
-    .flash-sale-title h2 {
-        font-size: 19px;
-    }
-
-    .flash-sale-title h2 i {
-        font-size: 20px;
-    }
-
-    .flash-sale-title p {
-        font-size: 11px;
-    }
-
-    .flash-sale-countdown-wrapper {
-        gap: 9px;
-    }
-
-    .countdown-label {
-        font-size: 10px;
-    }
-
-    .countdown-box {
-        min-width: 39px;
-        padding: 5px 6px;
-    }
-
-    .countdown-box span {
-        font-size: 15px;
-    }
-
-    .countdown-box small {
-        font-size: 8px;
-    }
-
-    .flash-sale-products {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap: 9px;
+    .flash-sale-card {
+        flex-basis: calc((100% - 12px) / 3.25);
+        height: 260px;
     }
 
     .flash-sale-image {
-        height: 135px;
+        height: 130px;
     }
 
-    .flash-sale-information {
-        padding: 9px;
+    .flash-sale-details {
+        height: 130px;
+        padding: 7px;
     }
 
     .flash-sale-name {
         font-size: 12px;
+        line-height: 15px;
+        white-space: nowrap;
+        display: block;
+        text-overflow: ellipsis;
     }
 
-    .flash-sale-current-price {
-        font-size: 15px;
+    .flash-sale-description {
+        font-size: 10px;
+        line-height: 13px;
     }
 
-    .flash-sale-buy-button {
-        min-height: 35px;
-
-        font-size: 11px;
+    .flash-sale-heading {
+        gap: 12px;
     }
 
+    .flash-sale-heading h2 {
+        font-size: 17px;
+    }
+
+    .flash-sale-countdown-label {
+        font-size: 9px;
+    }
+
+    .flash-sale-time-box {
+        min-width: 28px;
+        height: 30px;
+    }
+
+    .flash-sale-time-box span {
+        font-size: 12px;
+    }
+
+    .flash-sale-arrow {
+        display: none;
+    }
 }
 
 
 /* =========================================================
-   16. SMALL PHONES
+   16. MOBILE RESPONSIVENESS
 ========================================================= */
 
-@media (max-width: 380px) {
+@media (max-width: 600px) {
 
     .flash-sale-section {
-        padding: 10px;
+        width: 100%;
+        padding: 12px 8px 14px;
+        margin: 15px auto;
+        border-radius: 0;
     }
 
-    .flash-sale-products {
-        gap: 7px;
+    .flash-sale-header {
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .flash-sale-heading {
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .flash-sale-heading h2 {
+        font-size: 15px;
+    }
+
+    .flash-sale-view-all {
+        font-size: 12px;
+    }
+
+    .flash-sale-countdown-wrapper {
+        gap: 5px;
+    }
+
+    .flash-sale-countdown-label {
+        font-size: 8px;
+    }
+
+    .flash-sale-time-box {
+        min-width: 25px;
+        height: 27px;
+        padding: 2px;
+    }
+
+    .flash-sale-time-box span {
+        font-size: 11px;
+        line-height: 12px;
+    }
+
+    .flash-sale-time-box small {
+        font-size: 7px;
+        line-height: 8px;
+    }
+
+    .flash-sale-countdown-separator {
+        font-size: 12px;
+    }
+
+    .flash-sale-card {
+        flex-basis: calc((100% - 12px) / 2.5);
+        height: 260px;
     }
 
     .flash-sale-image {
-        height: 115px;
+        height: 140px;
     }
 
-    .flash-sale-information {
-        padding: 8px;
+    .flash-sale-details {
+        height: 120px;
+        padding: 7px;
+    }
+
+    .flash-sale-name {
+        font-size: 11px;
+        line-height: 14px;
+        white-space: nowrap;
+        display: block;
+        text-overflow: ellipsis;
+    }
+
+    .flash-sale-description {
+        font-size: 9px;
+        line-height: 12px;
     }
 
     .flash-sale-current-price {
         font-size: 14px;
+        line-height: 17px;
     }
 
-    .flash-sale-discount {
-        top: 6px;
-        left: 6px;
-
-        padding: 4px 6px;
-
-        font-size: 9px;
+    .flash-sale-original-price {
+        font-size: 10px;
     }
 
+    .flash-sale-stock-text {
+        font-size: 8px;
+    }
+
+    .flash-sale-arrow {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   17. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .flash-sale-card {
+        height: 235px;
+    }
+
+    .flash-sale-image {
+        height: 120px;
+    }
+
+    .flash-sale-details {
+        height: 115px;
+        padding: 6px;
+    }
+
+    .flash-sale-heading h2 {
+        font-size: 14px;
+    }
+
+    .flash-sale-view-all {
+        font-size: 11px;
+    }
 }
 
 
