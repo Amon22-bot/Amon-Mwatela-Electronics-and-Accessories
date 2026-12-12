@@ -4593,7 +4593,7 @@ button {
     display: flex;
     flex-direction: column;
     background: #ffffff;
-    border-radius: 5px;
+    border-radius: 8px;
     overflow: hidden;
     scroll-snap-align: start;
     box-sizing: border-box;
