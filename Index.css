@@ -3119,15 +3119,15 @@ button {
 
 
 
-
 /* =========================================================
-   19. PHONE COVERS SECTION
-   ========================================================= */
+   PHONE COVERS SECTION
+   AM ELECTRONICS AND ACCESSORIES
+========================================================= */
 
 
 /* =========================================================
    1. MAIN SECTION
-   ========================================================= */
+========================================================= */
 
 .phone-covers-section,
 .phone-covers-section * {
@@ -3135,151 +3135,109 @@ button {
 }
 
 .phone-covers-section {
-    width: 93%;
-    max-width: 1400px;
-
+    width: 100%;
     margin: 14px auto;
-    padding: 0 15px;
+    padding: 0;
 }
-
-
-/* =========================================================
-   2. CAROUSEL CONTAINER
-   ========================================================= */
 
 .phone-covers-slider {
     position: relative;
-
-    width: 100%;
-
+    width: 1230px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px 0 12px 12px;
     background: #ddecff;
-
     border-radius: 18px;
-
-    padding: 10px 0px 12px 12px;
-
     overflow: hidden;
 }
 
 
 /* =========================================================
-   3. SECTION HEADER
-   ========================================================= */
+   2. SECTION HEADER
+========================================================= */
 
 .phone-covers-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
+    gap: 12px;
     width: 100%;
-
-    margin-bottom: 12px;
-
-    gap: 8px;
+    margin: 0 0 12px;
+    padding-right: 12px;
 }
-
-
-/* SECTION HEADING */
 
 .phone-covers-heading {
     display: flex;
     align-items: center;
-
     min-width: 0;
 }
 
 .phone-covers-heading h2 {
     margin: 0;
-
     color: #256ee6;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 25px;
     font-weight: 800;
-
     line-height: 1.3;
 }
 
 
 /* =========================================================
-   4. VIEW ALL BUTTON
-   ========================================================= */
+   3. VIEW ALL BUTTON
+========================================================= */
 
 .phone-covers-view-all {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-right: 20px;
-
     gap: 6px;
-
     padding: 4px 0;
-
     background: transparent;
-
     border: none;
-    outline: none;
-    box-shadow: none;
-
     color: #256ee6;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 13px;
     font-weight: 500;
-
     text-decoration: none;
-
     white-space: nowrap;
-
     cursor: pointer;
-
     transition: opacity 0.25s ease;
 }
 
 .phone-covers-view-all i {
-    color: #256ee6;
-
+    color: inherit;
     font-size: 12px;
-
     transition: transform 0.25s ease;
 }
 
 .phone-covers-view-all:hover {
-    color: #0077CC;
+    color: #0077cc;
     opacity: 0.85;
 }
 
 .phone-covers-view-all:hover i {
-    color: #0077CC;
     transform: translateX(4px);
 }
 
 
 /* =========================================================
-   5. PRODUCT CAROUSEL TRACK
-   ========================================================= */
+   4. PRODUCT CAROUSEL TRACK
+========================================================= */
 
 .phone-covers-track {
     display: flex;
     align-items: stretch;
-
-    width: 100%;
-
     gap: 8px;
-
+    width: 100%;
+    margin: 0;
+    padding: 0;
     overflow-x: auto;
     overflow-y: hidden;
-
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
-    scroll-padding-left: 0;
-
-    -webkit-overflow-scrolling: touch;
-
     scrollbar-width: none;
     -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
 }
 
 .phone-covers-track::-webkit-scrollbar {
@@ -3288,109 +3246,59 @@ button {
 
 
 /* =========================================================
-   6. PRODUCT CARDS
-   DESKTOP: 5 CARDS VISIBLE
-   HEIGHT: 350PX
-   ========================================================= */
+   5. PRODUCT CARDS
+   DESKTOP: 6 VISIBLE
+   CARD HEIGHT: 320PX
+========================================================= */
 
 .phone-cover-card {
     position: relative;
-
-    flex: 0 0 calc((100% - 40px) / 6);
-
-    width: auto;
-    min-width: 0;
-    max-width: none;
-
-    height: 320px;
-
     display: flex;
+    flex: 0 0 calc((100% - 40px) / 6);
     flex-direction: column;
-
+    min-width: 0;
+    height: 320px;
     overflow: hidden;
-
-    border: 1px solid #e8e8e8;
+    border: none;
     border-radius: 8px;
-
     background: #ffffff;
-
     scroll-snap-align: start;
-    scroll-snap-stop: always;
-
     cursor: pointer;
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+    transition: transform 0.2s ease;
 }
 
 .phone-cover-card:hover {
     transform: translateY(-3px);
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 
 
 /* =========================================================
-   7. PRODUCT IMAGE AREA
-   DESKTOP AND TABLET: 210PX
-   ========================================================= */
+   6. PRODUCT IMAGE
+   IMAGE HEIGHT: 180PX
+========================================================= */
 
 .phone-cover-card .product-details-link {
     display: block;
-
-    position: relative;
-
+    flex: 0 0 180px;
     width: 100%;
     height: 180px;
-
-    flex: 0 0 180px;
-
     overflow: hidden;
-
-    background: transparent;
-
+    background: #ffffff;
     text-decoration: none;
 }
 
 .phone-covers-image {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
     width: 100%;
     height: 100%;
-
-    padding: 0;
-    margin: 0;
-
-    background: transparent;
-
     overflow: hidden;
 }
 
-
-/* PRODUCT IMAGE */
-
 .phone-covers-image img {
     display: block;
-
     width: 100%;
     height: 100%;
-
-    max-width: 100%;
-    max-height: 100%;
-
     object-fit: cover;
-    object-position: center center;
-
-    padding: 0;
-    margin: 0;
-
-    background: transparent;
-
+    object-position: center;
     transition: transform 0.35s ease;
 }
 
@@ -3400,56 +3308,41 @@ button {
 
 
 /* =========================================================
-   8. PRODUCT DETAILS AREA
-   DESKTOP AND TABLET: 140PX
-   ========================================================= */
+   7. PRODUCT DETAILS
+   DETAILS HEIGHT: 140PX
+========================================================= */
 
 .phone-covers-details {
     display: flex;
+    flex: 0 0 140px;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
-
     width: 100%;
     height: 140px;
-
-    flex: 0 0 140px;
-
     min-height: 0;
-
-    padding: 9px 10px 6px;
-
-    background: #f5f5f5;
-
+    padding: 9px;
     overflow: hidden;
+    background: #f5f5f5;
 }
 
 
 /* =========================================================
-   9. PRODUCT NAME
-   ========================================================= */
+   8. PRODUCT NAME
+========================================================= */
 
 .phone-covers-details h3 {
+    display: -webkit-box;
     width: 100%;
-
     margin: 0 0 3px;
-
+    overflow: hidden;
     color: #000000;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 14px;
     font-weight: 700;
-
     line-height: 1.3;
-
-    display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-
     line-clamp: 2;
-
-    overflow: hidden;
 }
 
 .phone-covers-details h3 a {
@@ -3457,238 +3350,136 @@ button {
     text-decoration: none;
 }
 
-.phone-covers-details h3 a:hover {
-    color: #222222;
-}
-
 
 /* =========================================================
-   10. PRODUCT DESCRIPTION
-   ========================================================= */
+   9. PRODUCT DESCRIPTION
+========================================================= */
 
 .phone-covers-details p {
+    display: -webkit-box;
     width: 100%;
-
     margin: 0;
-
+    overflow: hidden;
     color: #666666;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 12px;
     font-weight: 400;
-
     line-height: 1.35;
-
-    display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-
     line-clamp: 2;
-
-    overflow: hidden;
 }
 
 
 /* =========================================================
-   11. PRODUCT PRICING AREA
-   COMPACT VERTICAL STACK
-   ========================================================= */
+   10. PRODUCT PRICING
+========================================================= */
 
 .phone-covers-price {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
-    width: 100%;
-
     gap: 2px;
-
-    margin: 5px 0 4px;
+    width: 100%;
+    margin: auto 0 0;
     padding: 0;
-
     font-family: 'Roboto', sans-serif;
 }
-
-
-/* ORIGINAL PRICE */
 
 .phone-covers-price del {
-    display: block;
-
-    margin: 0;
-    padding: 0;
-
     color: #777777;
-
-    font-family: 'Roboto', sans-serif;
-
     font-size: 12px;
     font-weight: 500;
-
-    text-decoration: line-through;
-
     line-height: 1.2;
-
+    text-decoration: line-through;
     white-space: nowrap;
 }
-
-
-/* DISCOUNT BADGE */
 
 .phone-covers-price .discount-badge {
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
-
     width: fit-content;
-
     padding: 2px 5px;
-
-    background: #16a34a;
-
     border-radius: 2px;
-
+    background: #16a34a;
     color: #ffffff;
-
-    font-family: 'Roboto', sans-serif;
-
     font-size: 10px;
     font-weight: 500;
-
     line-height: 1.2;
-
     white-space: nowrap;
 }
 
-
-/* CURRENT PRICE */
-
 .phone-covers-price strong,
 .phone-covers-price .current-price {
-    display: block;
-
-    margin: 0;
-    padding: 0;
-
     color: #000000;
-
-    font-family: 'Roboto', sans-serif;
-
     font-size: 15px;
     font-weight: 700;
-
     line-height: 1.2;
-
     white-space: nowrap;
 }
 
 
 /* =========================================================
-   12. CAROUSEL NAVIGATION BUTTONS
-   HIDDEN WHEN IDLE
-   ========================================================= */
+   11. CAROUSEL NAVIGATION
+========================================================= */
 
 .phone-covers-prev,
 .phone-covers-next {
     position: absolute;
-
     top: 50%;
     z-index: 5;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 34px;
     height: 34px;
-
     padding: 0;
-
-    background: #ffffff;
-
     border: 1px solid #000000;
     border-radius: 50%;
-
+    background: #ffffff;
     color: #000000;
-
     font-size: 13px;
-
-    cursor: pointer;
-
     opacity: 0;
     visibility: hidden;
-
     pointer-events: none;
-
     transform: translateY(-50%);
-
-    transition:
-        background 0.25s ease,
-        opacity 0.25s ease,
-        visibility 0.25s ease,
-        transform 0.25s ease;
+    transition: opacity 0.25s ease, visibility 0.25s ease, background 0.25s ease;
 }
-
-
-/* PREVIOUS BUTTON */
 
 .phone-covers-prev {
     left: 3px;
 }
 
-
-/* NEXT BUTTON */
-
 .phone-covers-next {
     right: 3px;
 }
 
-
-/* SHOW ARROWS ON HOVER, FOCUS OR SCROLLING */
-
 .phone-covers-slider:hover .phone-covers-prev,
 .phone-covers-slider:hover .phone-covers-next,
-
 .phone-covers-slider:focus-within .phone-covers-prev,
 .phone-covers-slider:focus-within .phone-covers-next,
-
 .phone-covers-slider.is-scrolling .phone-covers-prev,
 .phone-covers-slider.is-scrolling .phone-covers-next {
     opacity: 1;
     visibility: visible;
-
     pointer-events: auto;
 }
-
-
-/* BUTTON HOVER */
 
 .phone-covers-prev:hover,
 .phone-covers-next:hover {
     background: #f5f5f5;
-
-    transform: translateY(-50%) scale(1.08);
 }
-
-
-/* BUTTON ICONS */
 
 .phone-covers-prev i,
 .phone-covers-next i {
     color: #000000;
 }
 
-
-/* DISABLED BUTTONS */
-
 .phone-covers-prev:disabled,
 .phone-covers-next:disabled {
     display: none;
 }
-
-
 
 
 /* =========================================================
