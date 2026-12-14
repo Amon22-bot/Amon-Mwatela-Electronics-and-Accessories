@@ -2153,7 +2153,7 @@ button {
 
 /* =========================================================
    6. PRODUCT CARD
-   DESKTOP: 5 CARDS VISIBLE
+   DESKTOP: 6 CARDS VISIBLE
    ========================================================= */
 
 .top-selling-card {
@@ -2304,84 +2304,56 @@ button {
 }
 
 
-/* =========================================================
-   11. PRODUCT PRICE STACK
-   COMPACT VERTICAL SPACING
-   ========================================================= */
-
 .top-selling-price {
     display: flex !important;
-    flex-direction: column;
-    align-items: flex-start;
-
-    gap: 2px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
 
     width: 100%;
-
     margin: 5px 0 4px !important;
     padding: 0;
 
-    font-family: 'Roboto', sans-serif;
+    font-family: "Roboto", sans-serif;
 }
-
-
-/* ORIGINAL PRICE */
 
 .top-selling-price del {
     margin: 0;
     padding: 0;
-
-    color: #777777;
-
-    font-family: 'Roboto', sans-serif;
-    font-size: 12px;
+    color: #888888;
+    font-family: "Roboto", sans-serif;
+    font-size: 11px;
     font-weight: 500;
-
     line-height: 1.2;
-
     text-decoration: line-through;
     white-space: nowrap;
 }
 
-
-/* DISCOUNT BADGE */
-
 .top-selling-price .discount-badge {
     display: inline-block;
-
     width: fit-content;
-
-    padding: 2px 5px;
-
+    padding: 2px 4px;
     color: #ffffff;
     background: #16a34a;
-
-    font-family: 'Roboto', sans-serif;
-    font-size: 10px;
-    font-weight: 500;
-
+    font-family: "Roboto", sans-serif;
+    font-size: 9px;
+    font-weight: 800;
     line-height: 1.2;
-
-    border-radius: 2px;
-
+    border-radius: 3px;
     white-space: nowrap;
 }
 
-
-/* CURRENT PRICE */
-
 .top-selling-price .current-price {
+    display: block;
+    width: 100%;
     margin: 0;
     padding: 0;
-
     color: #000000;
-
-    font-family: 'Roboto', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-
-    line-height: 1.2;
-
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 19px;
     white-space: nowrap;
 }
 
