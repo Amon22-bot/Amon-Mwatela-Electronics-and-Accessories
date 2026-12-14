@@ -4629,25 +4629,6 @@ button {
 }
 
 
-/* =========================================================
-   9. DISCOUNT BADGE
-========================================================= */
-
-.flash-sale-discount-badge {
-    position: absolute;
-    top: 7px;
-    left: 7px;
-    background: #ff9800;
-    color: #ffffff;
-    padding: 4px 6px;
-    border-radius: 3px;
-    font-family: "Roboto", sans-serif;
-    font-size: 11px;
-    font-weight: 800;
-    line-height: 1;
-    z-index: 2;
-}
-
 
 /* =========================================================
    10. SOLD OUT INDICATOR
