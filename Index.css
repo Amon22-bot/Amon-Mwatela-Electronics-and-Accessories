@@ -7564,17 +7564,11 @@ button {
 
 
 
-/* =========================================================
-   21. HEADPHONES & EARPODS SECTION
-   UNIFORM JUMIA-INSPIRED PRODUCT CARD DESIGN
-   ========================================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800&display=swap');
-
 
 /* =========================================================
-   1. GLOBAL BOX SIZING
-   ========================================================= */
+   HEADPHONES & EARPODS SECTION
+   AM ELECTRONICS AND ACCESSORIES
+========================================================= */
 
 .headphones-section,
 .headphones-section * {
@@ -7583,120 +7577,82 @@ button {
 
 
 /* =========================================================
-   2. MAIN SECTION
-   ========================================================= */
+   1. MAIN SECTION
+========================================================= */
 
 .headphones-section {
-    width: 93%;
-    max-width: 1400px;
-
+    width: 100%;
     margin: 14px auto;
-    padding: 0 15px;
+    padding: 0;
 }
-
-
-/* =========================================================
-   3. CAROUSEL CONTAINER
-   ========================================================= */
 
 .headphones-slider {
     position: relative;
-
-    width: 100%;
-
+    width: 1230px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px 0 12px 12px;
     background: #ddecff;
-
     border-radius: 18px;
-
-    padding: 10px 0px 12px 12px;
-
     overflow: hidden;
 }
 
 
 /* =========================================================
-   4. SECTION HEADER
-   ========================================================= */
+   2. SECTION HEADER
+========================================================= */
 
 .headphones-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
+    gap: 12px;
     width: 100%;
-
-    gap: 8px;
-
-    margin-bottom: 12px;
+    margin: 0 0 12px;
+    padding-right: 12px;
 }
-
-
-/* =========================================================
-   5. SECTION HEADING
-   ========================================================= */
 
 .headphones-heading {
     display: flex;
     align-items: center;
-
     min-width: 0;
 }
 
 .headphones-heading h2 {
     margin: 0;
-
     color: #256ee6;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 25px;
     font-weight: 800;
-
     line-height: 1.3;
 }
 
 
 /* =========================================================
-   6. VIEW ALL BUTTON
-   ========================================================= */
+   3. VIEW ALL BUTTON
+========================================================= */
 
 .headphones-view-all {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-right: 20px;
-
     gap: 6px;
-
     padding: 4px 0;
-
     background: transparent;
-
     border: none;
-    outline: none;
-    box-shadow: none;
-
     color: #256ee6;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 13px;
     font-weight: 500;
-
     text-decoration: none;
-
     white-space: nowrap;
-
     cursor: pointer;
-
     transition: opacity 0.25s ease;
 }
 
 .headphones-view-all i {
-    color: #256ee6;
-
+    color: inherit;
     font-size: 12px;
-
     transition: transform 0.25s ease;
 }
 
@@ -7706,37 +7662,28 @@ button {
 }
 
 .headphones-view-all:hover i {
-    color: #0077cc;
     transform: translateX(4px);
 }
 
 
 /* =========================================================
-   7. PRODUCT CAROUSEL TRACK
-   ========================================================= */
+   4. PRODUCT CAROUSEL TRACK
+========================================================= */
 
 .headphones-track {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-
     align-items: stretch;
-
+    gap: 8px;
     width: 100%;
-
-    gap: 10px;
-
+    margin: 0;
+    padding: 0;
     overflow-x: auto;
     overflow-y: hidden;
-
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
-    scroll-padding-left: 0;
-
-    -webkit-overflow-scrolling: touch;
-
     scrollbar-width: none;
     -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
 }
 
 .headphones-track::-webkit-scrollbar {
@@ -7745,110 +7692,68 @@ button {
 
 
 /* =========================================================
-   8. PRODUCT CARDS
-   DESKTOP: 5 CARDS
-   HEIGHT: 350px
-   ========================================================= */
+   5. PRODUCT CARDS
+   DESKTOP: 6 VISIBLE
+   CARD HEIGHT: 320PX
+========================================================= */
 
 .headphones-card {
     position: relative;
-
-    flex: 0 0 calc((100% - 40px) / 6);
-
-    width: calc((100% - 40px) / 6);
-    min-width: 0;
-    max-width: none;
-
-    height: 320px;
-
     display: flex;
+    flex: 0 0 calc((100% - 40px) / 6);
     flex-direction: column;
-
+    min-width: 0;
+    height: 320px;
     overflow: hidden;
-
     background: #ffffff;
-
     border: none;
     border-radius: 8px;
-
     scroll-snap-align: start;
-    scroll-snap-stop: always;
-
     cursor: pointer;
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+    transition: transform 0.2s ease;
 }
 
 .headphones-card:hover {
     transform: translateY(-3px);
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 
 
 /* =========================================================
-   9. PRODUCT LINK
-   ========================================================= */
+   6. PRODUCT LINK
+========================================================= */
 
 .headphones-product-link {
     display: flex;
+    flex: 1;
     flex-direction: column;
-
     width: 100%;
     height: 100%;
-
     min-height: 0;
-
-    flex: 1;
-
     color: inherit;
-
     text-decoration: none;
 }
 
 
 /* =========================================================
-   10. PRODUCT IMAGE AREA
-   DESKTOP / TABLET: 210px
-   ========================================================= */
+   7. PRODUCT IMAGE
+   IMAGE HEIGHT: 180PX
+========================================================= */
 
 .headphones-image {
     display: block;
-
-    position: relative;
-
+    flex: 0 0 180px;
     width: 100%;
     height: 180px;
-
-    flex: 0 0 180px;
-
-    padding: 0;
-    margin: 0;
-
     overflow: hidden;
-
-    background: transparent;
+    background: #ffffff;
 }
 
 .headphones-image img {
     display: block;
-
     width: 100%;
     height: 100%;
-
-    max-width: 100%;
-    max-height: 100%;
-
-    padding: 0;
-    margin: 0;
-
-    object-fit: contain;
-    object-position: center center;
-
-    background: transparent;
-
+    object-fit: cover;
+    object-position: center;
     transition: transform 0.35s ease;
 }
 
@@ -7858,247 +7763,144 @@ button {
 
 
 /* =========================================================
-   11. PRODUCT DETAILS AREA
-   DESKTOP / TABLET: 140px
-   ========================================================= */
+   8. PRODUCT DETAILS
+   DETAILS HEIGHT: 140PX
+========================================================= */
 
 .headphones-details {
     display: flex;
+    flex: 0 0 140px;
     flex-direction: column;
     align-items: flex-start;
-
     width: 100%;
     height: 140px;
-
-    flex: 0 0 140px;
-
     min-height: 0;
-
-    padding: 10px;
-
-    background: #f5f5f5;
-
+    padding: 9px;
     overflow: hidden;
+    background: #f5f5f5;
 }
 
 
 /* =========================================================
-   12. PRODUCT NAME
-   ========================================================= */
+   9. PRODUCT NAME
+========================================================= */
 
 .headphones-details h3 {
     display: -webkit-box;
-
     width: 100%;
-
-    margin: 0 0 5px;
-
+    margin: 0 0 3px;
+    overflow: hidden;
     color: #000000;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 14px;
     font-weight: 700;
-
     line-height: 1.3;
-
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
-
-    overflow: hidden;
-
-    min-height: 0;
-
-    flex-shrink: 0;
 }
 
 .headphones-details h3 a {
-    color: #000000;
+    color: inherit;
     text-decoration: none;
 }
 
-.headphones-details h3 a:hover {
-    color: #000000;
-}
-
 
 /* =========================================================
-   13. PRODUCT DESCRIPTION
-   ========================================================= */
+   10. PRODUCT DESCRIPTION
+========================================================= */
 
 .headphones-details p {
     display: -webkit-box;
-
     width: 100%;
-
     margin: 0;
-
+    overflow: hidden;
     color: #666666;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 12px;
     font-weight: 400;
-
-    line-height: 1.4;
-
+    line-height: 1.35;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
-
-    overflow: hidden;
-
-    min-height: 0;
-
-    flex-shrink: 0;
 }
 
 
 /* =========================================================
-   14. PRODUCT PRICING AREA
-   ========================================================= */
+   11. PRODUCT PRICING
+========================================================= */
 
 .headphones-price {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
-    gap: 3px;
-
+    gap: 2px;
     width: 100%;
-
-    margin: 5px 0 0;
-
+    margin: auto 0 0;
     padding: 0;
-
-    color: #000000;
-
     font-family: 'Roboto', sans-serif;
-
-    line-height: 1.3;
-
-    flex-shrink: 0;
 }
-
-
-/* ORIGINAL PRICE */
 
 .headphones-price del,
 .headphones-price .deleted-price {
-    display: block;
-
-    margin: 0;
-
     color: #777777;
-
-    font-family: 'Roboto', sans-serif;
-
     font-size: 12px;
-    font-weight: 600;
-
+    font-weight: 500;
+    line-height: 1.2;
     text-decoration: line-through;
-
-    line-height: 1.3;
-
     white-space: nowrap;
 }
-
-
-/* DISCOUNT BADGE */
 
 .headphones-price .discount-badge {
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
-
     width: fit-content;
-
     padding: 2px 5px;
-
-    background: #16a34a;
-
-    color: #ffffff;
-
     border-radius: 2px;
-
-    font-family: 'Roboto', sans-serif;
-
+    background: #16a34a;
+    color: #ffffff;
     font-size: 10px;
     font-weight: 500;
-
     line-height: 1.2;
-
     white-space: nowrap;
 }
 
-
-/* CURRENT PRICE */
-
 .headphones-price strong,
 .headphones-price .current-price {
-    display: block;
-
-    margin: 0;
-
     color: #000000;
-
-    font-family: 'Roboto', sans-serif;
-
     font-size: 15px;
     font-weight: 700;
-
-    line-height: 1.3;
-
+    line-height: 1.2;
     white-space: nowrap;
 }
 
 
 /* =========================================================
-   15. CAROUSEL NAVIGATION BUTTONS
-   HIDDEN WHEN IDLE
-   ========================================================= */
+   12. CAROUSEL NAVIGATION
+========================================================= */
 
 .headphones-prev,
 .headphones-next {
     position: absolute;
-
     top: 50%;
     z-index: 5;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 34px;
     height: 34px;
-
     padding: 0;
-
-    background: #ffffff;
-
-    color: #000000;
-
     border: 1px solid #000000;
     border-radius: 50%;
-
+    background: #ffffff;
+    color: #000000;
     font-size: 13px;
-
-    cursor: pointer;
-
     opacity: 0;
     visibility: hidden;
-
     pointer-events: none;
-
     transform: translateY(-50%);
-
-    transition:
-        background 0.25s ease,
-        opacity 0.25s ease,
-        visibility 0.25s ease,
-        transform 0.25s ease;
+    transition: opacity 0.25s ease, visibility 0.25s ease, background 0.25s ease;
 }
 
 .headphones-prev {
@@ -8109,48 +7911,32 @@ button {
     right: 3px;
 }
 
-
-/* SHOW ARROWS ON HOVER, FOCUS OR SCROLLING */
-
 .headphones-slider:hover .headphones-prev,
 .headphones-slider:hover .headphones-next,
-
 .headphones-slider:focus-within .headphones-prev,
 .headphones-slider:focus-within .headphones-next,
-
 .headphones-slider.is-scrolling .headphones-prev,
 .headphones-slider.is-scrolling .headphones-next {
     opacity: 1;
     visibility: visible;
-
     pointer-events: auto;
 }
-
-
-/* BUTTON HOVER */
 
 .headphones-prev:hover,
 .headphones-next:hover {
     background: #f5f5f5;
-
-    transform: translateY(-50%) scale(1.08);
 }
-
-
-/* BUTTON ICONS */
 
 .headphones-prev i,
 .headphones-next i {
     color: #000000;
 }
 
-
-/* DISABLED BUTTONS */
-
 .headphones-prev:disabled,
 .headphones-next:disabled {
     display: none;
 }
+
 
 
 
