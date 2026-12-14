@@ -2307,43 +2307,84 @@ button {
 
 /* =========================================================
    11. PRODUCT PRICE STACK
-========================================================= */
+   COMPACT VERTICAL SPACING
+   ========================================================= */
 
 .top-selling-price {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 4px 6px;
-    margin-top: auto;
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 2px;
+
+    width: 100%;
+
+    margin: 5px 0 4px !important;
+    padding: 0;
+
+    font-family: 'Roboto', sans-serif;
 }
+
+
+/* ORIGINAL PRICE */
 
 .top-selling-price del {
-    color: #666666;
-    font-family: "Roboto", sans-serif;
-    font-size: 11px;
+    margin: 0;
+    padding: 0;
+
+    color: #777777;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
     font-weight: 500;
+
+    line-height: 1.2;
+
     text-decoration: line-through;
+    white-space: nowrap;
 }
+
+
+/* DISCOUNT BADGE */
 
 .top-selling-price .discount-badge {
+    display: inline-block;
+
+    width: fit-content;
+
+    padding: 2px 5px;
+
     color: #ffffff;
     background: #16a34a;
-    padding: 2px 4px;
-    border-radius: 3px;
-    font-family: "Roboto", sans-serif;
-    font-size: 9px;
-    font-weight: 800;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    border-radius: 2px;
+
+    white-space: nowrap;
 }
+
+
+/* CURRENT PRICE */
 
 .top-selling-price .current-price {
-    width: 100%;
-    color: #000000;
-    font-family: "Roboto", sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    line-height: 19px;
-}
+    margin: 0;
+    padding: 0;
 
+    color: #000000;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
 
 
 /* =========================================================
