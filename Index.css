@@ -6246,141 +6246,94 @@ button {
 
 
 
+/* =========================================================
+   SCREEN PROTECTORS SECTION
+   AM ELECTRONICS AND ACCESSORIES
+========================================================= */
 
 
 /* =========================================================
-   20. SCREEN PROTECTORS SECTION
-   UNIFORM JUMIA-INSPIRED PRODUCT CARD DESIGN
-   ========================================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800&display=swap');
-
-
-/* =========================================================
-   1. GLOBAL BOX SIZING
-   ========================================================= */
+   1. MAIN SECTION
+========================================================= */
 
 .screen-protectors-section,
 .screen-protectors-section * {
     box-sizing: border-box;
 }
 
-
-/* =========================================================
-   2. MAIN SECTION
-   ========================================================= */
-
 .screen-protectors-section {
-    width: 93%;
-    max-width: 1400px;
-
+    width: 100%;
     margin: 14px auto;
-    padding: 0 15px;
+    padding: 0;
 }
-
-
-/* =========================================================
-   3. CAROUSEL CONTAINER
-   ========================================================= */
 
 .screen-protectors-slider {
     position: relative;
-
-    width: 100%;
-
+    width: 1230px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px 0 12px 12px;
     background: #ddecff;
-
     border-radius: 18px;
-
-    padding: 10px 0px 12px 12px;
-
     overflow: hidden;
 }
 
 
 /* =========================================================
-   4. SECTION HEADER
-   ========================================================= */
+   2. SECTION HEADER
+========================================================= */
 
 .screen-protectors-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
+    gap: 12px;
     width: 100%;
-
-    margin-bottom: 12px;
-
-    gap: 8px;
+    margin: 0 0 12px;
+    padding-right: 12px;
 }
-
-
-/* =========================================================
-   5. SECTION HEADING
-   ========================================================= */
 
 .screen-protectors-heading {
     display: flex;
     align-items: center;
-
     min-width: 0;
 }
 
 .screen-protectors-heading h2 {
     margin: 0;
-
     color: #256ee6;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 25px;
     font-weight: 800;
-
     line-height: 1.3;
 }
 
 
 /* =========================================================
-   6. VIEW ALL BUTTON
-   ========================================================= */
+   3. VIEW ALL BUTTON
+========================================================= */
 
 .screen-protectors-view-all {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-right: 20px;
-
     gap: 6px;
-
     padding: 4px 0;
-
     background: transparent;
-
     border: none;
-    outline: none;
-    box-shadow: none;
-
     color: #256ee6;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 13px;
     font-weight: 500;
-
     text-decoration: none;
-
     white-space: nowrap;
-
     cursor: pointer;
-
     transition: opacity 0.25s ease;
 }
 
 .screen-protectors-view-all i {
-    color: #256ee6;
-
+    color: inherit;
     font-size: 12px;
-
     transition: transform 0.25s ease;
 }
 
@@ -6390,34 +6343,28 @@ button {
 }
 
 .screen-protectors-view-all:hover i {
-    color: #0077CC;
     transform: translateX(4px);
 }
 
 
 /* =========================================================
-   7. PRODUCT CAROUSEL TRACK
-   ========================================================= */
+   4. PRODUCT CAROUSEL TRACK
+========================================================= */
 
 .screen-protectors-track {
     display: flex;
     align-items: stretch;
-
+    gap: 8px;
     width: 100%;
-
-    gap: 10px;
-
+    margin: 0;
+    padding: 0;
     overflow-x: auto;
     overflow-y: hidden;
-
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
-    scroll-padding-left: 0;
-
-    -webkit-overflow-scrolling: touch;
-
     scrollbar-width: none;
     -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
 }
 
 .screen-protectors-track::-webkit-scrollbar {
@@ -6426,107 +6373,59 @@ button {
 
 
 /* =========================================================
-   8. PRODUCT CARDS
-   DESKTOP: 5 CARDS
-   HEIGHT: 350px
-   ========================================================= */
+   5. PRODUCT CARDS
+   DESKTOP: 6 VISIBLE
+   CARD HEIGHT: 320PX
+========================================================= */
 
 .screen-protector-card {
     position: relative;
-
-    flex: 0 0 calc((100% - 40px) / 6);
-
-    width: calc((100% - 40px) / 6);
-    min-width: 0;
-    max-width: none;
-
-    height: 320px;
-
     display: flex;
+    flex: 0 0 calc((100% - 40px) / 6);
     flex-direction: column;
-
+    min-width: 0;
+    height: 320px;
     overflow: hidden;
-
     border: none;
     border-radius: 8px;
-
     background: #ffffff;
-
     scroll-snap-align: start;
-    scroll-snap-stop: always;
-
     cursor: pointer;
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+    transition: transform 0.2s ease;
 }
 
 .screen-protector-card:hover {
     transform: translateY(-3px);
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 
 
 /* =========================================================
-   9. PRODUCT IMAGE AREA
-   DESKTOP / TABLET: 210px
-   ========================================================= */
+   6. PRODUCT IMAGE
+   IMAGE HEIGHT: 180PX
+========================================================= */
 
 .screen-protector-card .screen-protector-image-link {
     display: block;
-
-    position: relative;
-
+    flex: 0 0 180px;
     width: 100%;
     height: 180px;
-
-    flex: 0 0 180px;
-
     overflow: hidden;
-
-    background: transparent;
-
+    background: #ffffff;
     text-decoration: none;
 }
 
 .screen-protector-image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
     width: 100%;
     height: 100%;
-
-    padding: 0;
-    margin: 0;
-
-    background: transparent;
-
     overflow: hidden;
 }
 
-
-/* PRODUCT IMAGE */
-
 .screen-protector-image img {
     display: block;
-
     width: 100%;
     height: 100%;
-
-    max-width: 100%;
-    max-height: 100%;
-
     object-fit: contain;
-    object-position: center center;
-
-    padding: 0;
-    margin: 0;
-
-    background: transparent;
-
+    object-position: center;
     transition: transform 0.35s ease;
 }
 
@@ -6536,51 +6435,39 @@ button {
 
 
 /* =========================================================
-   10. PRODUCT DETAILS AREA
-   DESKTOP / TABLET: 140px
-   ========================================================= */
+   7. PRODUCT DETAILS
+   DETAILS HEIGHT: 140PX
+========================================================= */
 
 .screen-protector-details {
     display: flex;
+    flex: 0 0 140px;
     flex-direction: column;
-
     width: 100%;
     height: 140px;
-
-    flex: 0 0 140px;
-
     min-height: 0;
-
-    padding: 10px;
-
-    background: #f5f5f5;
-
+    padding: 9px;
     overflow: hidden;
+    background: #f5f5f5;
 }
 
 
 /* =========================================================
-   11. PRODUCT NAME
-   ========================================================= */
+   8. PRODUCT NAME
+========================================================= */
 
 .screen-protector-details h3 {
-    margin: 0 0 5px;
-
+    display: -webkit-box;
+    margin: 0 0 3px;
+    overflow: hidden;
     color: #000000;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 14px;
     font-weight: 700;
-
     line-height: 1.3;
-
-    display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
-
-    overflow: hidden;
 }
 
 .screen-protector-details h3 a {
@@ -6588,168 +6475,99 @@ button {
     text-decoration: none;
 }
 
-.screen-protector-details h3 a:hover {
-    color: #222222;
-}
-
 
 /* =========================================================
-   12. PRODUCT DESCRIPTION
-   ========================================================= */
+   9. PRODUCT DESCRIPTION
+========================================================= */
 
 .screen-protector-details p {
+    display: -webkit-box;
     margin: 0;
-
+    overflow: hidden;
     color: #666666;
-
     font-family: 'Roboto', sans-serif;
-
     font-size: 12px;
     font-weight: 400;
-
-    line-height: 1.4;
-
-    display: -webkit-box;
+    line-height: 1.35;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
-
-    overflow: hidden;
 }
 
 
 /* =========================================================
-   13. PRODUCT PRICING AREA
-   ========================================================= */
+   10. PRODUCT PRICING
+========================================================= */
 
 .screen-protector-price {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
-    gap: 3px;
-
-    margin: 5px 0 0;
+    gap: 2px;
+    margin: auto 0 0;
     padding: 0;
-
     font-family: 'Roboto', sans-serif;
 }
-
-
-/* ORIGINAL PRICE */
 
 .screen-protector-price del {
-    display: block;
-
-    margin: 0;
-
     color: #777777;
-
-    font-family: 'Roboto', sans-serif;
-
     font-size: 12px;
-    font-weight: 600;
-
-    line-height: 1.3;
-
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: line-through;
     white-space: nowrap;
 }
-
-
-/* DISCOUNT BADGE */
 
 .screen-protector-price .discount-badge {
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
-
     width: fit-content;
-
     padding: 2px 5px;
-
-    background: #16a34a;
-
     border-radius: 2px;
-
+    background: #16a34a;
     color: #ffffff;
-
-    font-family: 'Roboto', sans-serif;
-
     font-size: 10px;
     font-weight: 500;
-
     line-height: 1.2;
-
     white-space: nowrap;
 }
 
-
-/* CURRENT PRICE */
-
 .screen-protector-price strong,
 .screen-protector-price .current-price {
-    display: block;
-
-    margin: 0;
-
     color: #000000;
-
-    font-family: 'Roboto', sans-serif;
-
     font-size: 15px;
     font-weight: 700;
-
-    line-height: 1.3;
-
+    line-height: 1.2;
     white-space: nowrap;
 }
 
 
 /* =========================================================
-   14. CAROUSEL NAVIGATION BUTTONS
-   HIDDEN WHEN IDLE
-   ========================================================= */
+   11. CAROUSEL NAVIGATION
+========================================================= */
 
 .screen-protectors-prev,
 .screen-protectors-next {
     position: absolute;
-
     top: 50%;
     z-index: 5;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 34px;
     height: 34px;
-
     padding: 0;
-
-    background: #ffffff;
-
     border: 1px solid #000000;
     border-radius: 50%;
-
+    background: #ffffff;
     color: #000000;
-
     font-size: 13px;
-
-    cursor: pointer;
-
     opacity: 0;
     visibility: hidden;
-
     pointer-events: none;
-
     transform: translateY(-50%);
-
-    transition:
-        background 0.25s ease,
-        opacity 0.25s ease,
-        visibility 0.25s ease,
-        transform 0.25s ease;
+    transition: opacity 0.25s ease, visibility 0.25s ease, background 0.25s ease;
 }
 
 .screen-protectors-prev {
@@ -6760,31 +6578,20 @@ button {
     right: 3px;
 }
 
-
-/* SHOW ARROWS ON HOVER, FOCUS OR SCROLLING */
-
 .screen-protectors-slider:hover .screen-protectors-prev,
 .screen-protectors-slider:hover .screen-protectors-next,
-
 .screen-protectors-slider:focus-within .screen-protectors-prev,
 .screen-protectors-slider:focus-within .screen-protectors-next,
-
 .screen-protectors-slider.is-scrolling .screen-protectors-prev,
 .screen-protectors-slider.is-scrolling .screen-protectors-next {
     opacity: 1;
     visibility: visible;
-
     pointer-events: auto;
 }
-
-
-/* BUTTON HOVER */
 
 .screen-protectors-prev:hover,
 .screen-protectors-next:hover {
     background: #f5f5f5;
-
-    transform: translateY(-50%) scale(1.08);
 }
 
 .screen-protectors-prev i,
@@ -6792,15 +6599,10 @@ button {
     color: #000000;
 }
 
-
-/* DISABLED BUTTONS */
-
 .screen-protectors-prev:disabled,
 .screen-protectors-next:disabled {
     display: none;
 }
-
-
 
 
 
