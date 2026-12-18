@@ -2476,19 +2476,19 @@ button {
 
 
 
+
 /* =========================================================
    TOP SELLING SECTION — COMPLETE RESPONSIVE CSS
 
    AM ELECTRONICS AND ACCESSORIES
 
-   RESPONSIVE CAROUSEL SPACING — TABLETS AND PHONES
+   RESPONSIVE CAROUSEL SPACING — TABLETS AND SMALLER
 
-   SCREEN LEFT/RIGHT: 12px
-   FIRST CARD LEFT INSET: 6px
-   LAST CARD RIGHT INSET: 2px
+   SCREEN LEFT/RIGHT: 6px
+   CAROUSEL RIGHT INSET: 0px
    PRODUCT CARD GAP: 6px
 
-   DESKTOP/LAPTOP (ABOVE 1024px): UNCHANGED
+   DESKTOP/LAPTOP: NOT MODIFIED
    ========================================================= */
 
 
@@ -2501,15 +2501,15 @@ button {
 @media (min-width: 901px) and (max-width: 1024px) {
 
     .top-selling-section {
-        width: calc(100% - 24px) !important;
-        margin-left: 12px !important;
-        margin-right: 12px !important;
+        width: calc(100% - 12px) !important;
+        margin-left: 6px !important;
+        margin-right: 6px !important;
     }
 
     .top-selling-slider {
         width: 100%;
         padding-left: 6px !important;
-        padding-right: 2px !important;
+        padding-right: 0 !important;
 
         border-radius: 17px;
         overflow: hidden;
@@ -2672,9 +2672,9 @@ button {
 @media (min-width: 601px) and (max-width: 900px) {
 
     .top-selling-section {
-        width: calc(100% - 24px) !important;
-        margin-left: 12px !important;
-        margin-right: 12px !important;
+        width: calc(100% - 12px) !important;
+        margin-left: 6px !important;
+        margin-right: 6px !important;
     }
 
     .top-selling-slider {
@@ -2684,7 +2684,7 @@ button {
         padding-bottom: 12px !important;
 
         padding-left: 6px !important;
-        padding-right: 2px !important;
+        padding-right: 0 !important;
 
         border-radius: 15px;
 
@@ -2848,9 +2848,9 @@ button {
 @media (max-width: 600px) {
 
     .top-selling-section {
-        width: calc(100% - 24px) !important;
-        margin-left: 12px !important;
-        margin-right: 12px !important;
+        width: calc(100% - 12px) !important;
+        margin-left: 6px !important;
+        margin-right: 6px !important;
 
         overflow: hidden;
         box-sizing: border-box;
@@ -2882,7 +2882,7 @@ button {
         padding-bottom: 10px !important;
 
         padding-left: 6px !important;
-        padding-right: 2px !important;
+        padding-right: 0 !important;
 
         margin: 0;
 
@@ -3110,6 +3110,7 @@ button {
     }
 
 }
+
 
 
 
