@@ -4726,18 +4726,32 @@ button {
 }
 
 
+
+
 /* =========================================================
    16. TABLET
 ========================================================= */
 
 @media (min-width: 901px) and (max-width: 1024px) {
 
+    .flash-sale-section {
+        width: 100%;
+        padding-left: 6px;
+        padding-right: 6px;
+        box-sizing: border-box;
+    }
+
     .flash-sale-container {
-        width: 96%;
+        width: 100%;
     }
 
     .flash-sale-carousel {
+        padding-left: 6px;
         padding-right: 0;
+    }
+
+    .flash-sale-track {
+        gap: 6px;
     }
 
     .flash-sale-header {
@@ -4771,12 +4785,23 @@ button {
 
 @media (min-width: 601px) and (max-width: 900px) {
 
+    .flash-sale-section {
+        width: 100%;
+        padding-left: 6px;
+        padding-right: 6px;
+        box-sizing: border-box;
+    }
+
     .flash-sale-container {
-        width: 96%;
+        width: 100%;
     }
 
     .flash-sale-carousel {
-        padding: 10px 0 10px 10px;
+        padding: 10px 0 10px 6px;
+    }
+
+    .flash-sale-track {
+        gap: 6px;
     }
 
     .flash-sale-header {
@@ -4846,7 +4871,11 @@ button {
 @media (max-width: 600px) {
 
     .flash-sale-section {
+        width: 100%;
         margin: 15px auto;
+        padding-left: 6px;
+        padding-right: 6px;
+        box-sizing: border-box;
     }
 
     .flash-sale-container {
@@ -4854,8 +4883,12 @@ button {
     }
 
     .flash-sale-carousel {
-        padding: 8px 0 8px 8px;
+        padding: 8px 0 8px 6px;
         border-radius: 6px;
+    }
+
+    .flash-sale-track {
+        gap: 6px;
     }
 
     .flash-sale-header {
@@ -4980,6 +5013,9 @@ button {
         font-size: 11px;
     }
 }
+
+
+
 
 
 
