@@ -2477,47 +2477,70 @@ button {
 
 
 
+
 /* =========================================================
    TOP SELLING SECTION — COMPLETE RESPONSIVE CSS
 
    AM ELECTRONICS AND ACCESSORIES
 
-   RESPONSIVE CAROUSEL SPACING — TABLETS AND SMALLER
+   PHONE COVERS RESPONSIVE LAYOUT REFERENCE
 
-   SCREEN LEFT/RIGHT: 6px
-   CAROUSEL RIGHT INSET: 0px
-   PRODUCT CARD GAP: 6px
+   STANDARDIZED RESPONSIVE RULES:
+   - 6px external section spacing
+   - 6px carousel left inset
+   - 0px carousel right inset
+   - 6px product card gaps
+   - Responsive carousel border radius
+   - Hidden navigation arrows on tablets and phones
 
    DESKTOP/LAPTOP: NOT MODIFIED
-   ========================================================= */
+========================================================= */
 
 
 /* =========================================================
    1. LARGE TABLETS
-   Screens: 901px – 1024px
-   Layout: 4 full cards + peek of 5th
-   ========================================================= */
+   901px – 1024px
+========================================================= */
 
-@media (min-width: 901px) and (max-width: 1024px) {
+@media screen and (min-width: 901px) and (max-width: 1024px) {
 
     .top-selling-section {
-        width: calc(100% - 12px) !important;
-        margin-left: 6px !important;
-        margin-right: 6px !important;
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+
+        box-sizing: border-box;
+        overflow: hidden;
     }
+
+    /* Carousel container */
 
     .top-selling-slider {
         width: 100%;
+        box-sizing: border-box;
+
         padding-left: 6px !important;
         padding-right: 0 !important;
 
         border-radius: 17px;
         overflow: hidden;
-        box-sizing: border-box;
     }
+
+    /* Heading */
 
     .top-selling-heading h2 {
         font-size: 21px;
+    }
+
+    /* View All button */
+
+    .top-selling-shop-btn {
+        font-size: 14px;
+        gap: 5px;
     }
 
     /* Carousel track */
@@ -2539,6 +2562,8 @@ button {
         scrollbar-width: none;
         -ms-overflow-style: none;
         -webkit-overflow-scrolling: touch;
+
+        align-items: stretch;
     }
 
     .top-selling-track::-webkit-scrollbar {
@@ -2550,24 +2575,26 @@ button {
     .top-selling-card {
         flex: 0 0 calc((100% - 18px) / 4.25);
 
-        height: 280px;
         min-width: 0;
+        height: 280px !important;
+        min-height: 280px !important;
 
         display: flex;
         flex-direction: column;
 
-        box-sizing: border-box;
         overflow: hidden;
-
         scroll-snap-align: start;
+
+        box-sizing: border-box;
     }
 
     /* Product image */
 
     .top-selling-image {
         width: 100%;
-        height: 145px;
-        flex: 0 0 145px;
+        height: 145px !important;
+        min-height: 145px !important;
+        flex: 0 0 145px !important;
 
         overflow: hidden;
     }
@@ -2584,16 +2611,17 @@ button {
     /* Product details */
 
     .top-selling-details {
+        width: 100%;
+        height: 135px !important;
+        min-height: 135px !important;
+        flex: 0 0 135px !important;
+
         display: flex;
         flex-direction: column;
 
-        flex: 1;
-        height: 135px;
-        min-height: 135px;
-
-        padding: 8px;
-
         box-sizing: border-box;
+        padding: 8px !important;
+
         overflow: hidden;
     }
 
@@ -2623,7 +2651,9 @@ button {
 
         overflow: hidden;
 
+        font-size: 11px;
         line-height: 1.4;
+
         margin-bottom: 4px;
     }
 
@@ -2639,6 +2669,8 @@ button {
 
         margin-top: auto !important;
         margin-bottom: 0 !important;
+
+        flex-shrink: 0;
     }
 
     .top-selling-price del {
@@ -2665,35 +2697,51 @@ button {
 
 /* =========================================================
    2. SMALL TABLETS
-   Screens: 601px – 900px
-   Layout: 3 full cards + peek of 4th
-   ========================================================= */
+   601px – 900px
+========================================================= */
 
-@media (min-width: 601px) and (max-width: 900px) {
+@media screen and (min-width: 601px) and (max-width: 900px) {
 
     .top-selling-section {
-        width: calc(100% - 12px) !important;
-        margin-left: 6px !important;
-        margin-right: 6px !important;
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+
+        box-sizing: border-box;
+        overflow: hidden;
     }
+
+    /* Carousel container */
 
     .top-selling-slider {
         width: 100%;
-
-        padding-top: 12px !important;
-        padding-bottom: 12px !important;
+        box-sizing: border-box;
 
         padding-left: 6px !important;
         padding-right: 0 !important;
 
-        border-radius: 15px;
+        padding-top: 12px;
+        padding-bottom: 12px;
 
+        border-radius: 15px;
         overflow: hidden;
-        box-sizing: border-box;
     }
+
+    /* Heading */
 
     .top-selling-heading h2 {
         font-size: 19px;
+    }
+
+    /* View All button */
+
+    .top-selling-shop-btn {
+        font-size: 13px;
+        gap: 4px;
     }
 
     /* Carousel track */
@@ -2715,6 +2763,8 @@ button {
         scrollbar-width: none;
         -ms-overflow-style: none;
         -webkit-overflow-scrolling: touch;
+
+        align-items: stretch;
     }
 
     .top-selling-track::-webkit-scrollbar {
@@ -2726,24 +2776,26 @@ button {
     .top-selling-card {
         flex: 0 0 calc((100% - 12px) / 3.25);
 
-        height: 260px;
         min-width: 0;
+        height: 260px !important;
+        min-height: 260px !important;
 
         display: flex;
         flex-direction: column;
 
-        box-sizing: border-box;
         overflow: hidden;
-
         scroll-snap-align: start;
+
+        box-sizing: border-box;
     }
 
     /* Product image */
 
     .top-selling-image {
         width: 100%;
-        height: 130px;
-        flex: 0 0 130px;
+        height: 130px !important;
+        min-height: 130px !important;
+        flex: 0 0 130px !important;
 
         overflow: hidden;
     }
@@ -2760,16 +2812,17 @@ button {
     /* Product details */
 
     .top-selling-details {
+        width: 100%;
+        height: 130px !important;
+        min-height: 130px !important;
+        flex: 0 0 130px !important;
+
         display: flex;
         flex-direction: column;
 
-        flex: 1;
-        height: 130px;
-        min-height: 130px;
-
-        padding: 8px;
-
         box-sizing: border-box;
+        padding: 8px !important;
+
         overflow: hidden;
     }
 
@@ -2786,7 +2839,7 @@ button {
         font-size: 12px;
         line-height: 1.3;
 
-        margin-bottom: 3px;
+        margin-bottom: 4px;
     }
 
     /* Product description */
@@ -2799,7 +2852,9 @@ button {
 
         overflow: hidden;
 
-        line-height: 1.4;
+        font-size: 11px;
+        line-height: 1.3;
+
         margin-bottom: 4px;
     }
 
@@ -2815,6 +2870,8 @@ button {
 
         margin-top: auto !important;
         margin-bottom: 0 !important;
+
+        flex-shrink: 0;
     }
 
     .top-selling-price del {
@@ -2841,19 +2898,21 @@ button {
 
 /* =========================================================
    3. MOBILE PHONES
-   Screens: 320px – 600px
-   Layout: 2 full cards + peek of 3rd
-   ========================================================= */
+   600px AND BELOW
+========================================================= */
 
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
 
     .top-selling-section {
-        width: calc(100% - 12px) !important;
-        margin-left: 6px !important;
-        margin-right: 6px !important;
+        width: 100%;
+        max-width: 100%;
+        margin: 12px auto;
 
-        overflow: hidden;
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+
         box-sizing: border-box;
+        overflow: hidden;
     }
 
     /* Section header */
@@ -2865,31 +2924,33 @@ button {
         margin-bottom: 10px;
     }
 
+    /* Heading */
+
     .top-selling-heading h2 {
-        font-size: 18px;
+        font-size: 16px;
     }
 
+    /* View All button */
+
     .top-selling-shop-btn {
-        font-size: 13px;
+        font-size: 12px;
+        gap: 4px;
     }
 
     /* Carousel container */
 
     .top-selling-slider {
         width: 100%;
+        box-sizing: border-box;
 
-        padding-top: 10px !important;
-        padding-bottom: 10px !important;
-
+        padding: 10px 0 !important;
         padding-left: 6px !important;
         padding-right: 0 !important;
 
         margin: 0;
 
         border-radius: 12px;
-
         overflow: hidden;
-        box-sizing: border-box;
     }
 
     /* Carousel track */
@@ -2924,27 +2985,28 @@ button {
     .top-selling-card {
         flex: 0 0 calc((100% - 12px) / 2.5);
 
-        height: 260px;
         min-width: 0;
-        min-height: 0;
+        height: 260px !important;
+        min-height: 260px !important;
 
         display: flex;
         flex-direction: column;
 
         align-self: stretch;
 
-        box-sizing: border-box;
         overflow: hidden;
-
         scroll-snap-align: start;
+
+        box-sizing: border-box;
     }
 
     /* Product image */
 
     .top-selling-image {
         width: 100%;
-        height: 140px;
-        flex: 0 0 140px;
+        height: 140px !important;
+        min-height: 140px !important;
+        flex: 0 0 140px !important;
 
         overflow: hidden;
     }
@@ -2961,16 +3023,17 @@ button {
     /* Product details */
 
     .top-selling-details {
+        width: 100%;
+        height: 120px !important;
+        min-height: 120px !important;
+        flex: 0 0 120px !important;
+
         display: flex;
         flex-direction: column;
 
-        flex: 1;
-        height: 120px;
-        min-height: 120px;
-
-        padding: 7px 8px;
-
         box-sizing: border-box;
+        padding: 7px 8px !important;
+
         overflow: hidden;
     }
 
@@ -2987,7 +3050,7 @@ button {
         font-size: 12px;
         line-height: 1.3;
 
-        margin-bottom: 3px;
+        margin-bottom: 4px;
     }
 
     /* Product description */
@@ -3036,6 +3099,7 @@ button {
     .top-selling-price .current-price {
         order: 3;
         font-size: 14px;
+        line-height: 1.2;
     }
 
     /* Hide carousel arrows */
@@ -3048,12 +3112,16 @@ button {
 
 
 /* =========================================================
-   4. EXTRA-SMALL MOBILE PHONES
-   Screens: 320px – 380px
-   Layout: 2 full cards + peek of 3rd
-   ========================================================= */
+   4. EXTRA-SMALL MOBILE
+   380px AND BELOW
+========================================================= */
 
-@media (max-width: 380px) {
+@media screen and (max-width: 380px) {
+
+    .top-selling-section {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+    }
 
     /* Carousel container */
 
@@ -3064,29 +3132,44 @@ button {
     /* Product cards */
 
     .top-selling-card {
-        height: 235px;
+        height: 235px !important;
+        min-height: 235px !important;
     }
 
     /* Product image */
 
     .top-selling-image {
-        height: 120px;
-        flex: 0 0 120px;
+        height: 120px !important;
+        min-height: 120px !important;
+        flex: 0 0 120px !important;
     }
 
     /* Product details */
 
     .top-selling-details {
-        height: 115px;
-        min-height: 115px;
+        height: 115px !important;
+        min-height: 115px !important;
+        flex: 0 0 115px !important;
 
-        padding: 6px 7px;
+        padding: 6px 7px !important;
+    }
+
+    /* Heading */
+
+    .top-selling-heading h2 {
+        font-size: 14px;
+    }
+
+    /* View All */
+
+    .top-selling-shop-btn {
+        font-size: 11px;
     }
 
     /* Product name */
 
     .top-selling-details h3 {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     /* Product description */
@@ -3108,8 +3191,29 @@ button {
     .top-selling-next {
         display: none !important;
     }
-
 }
+
+
+/* =========================================================
+   5. ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .top-selling-track {
+        scroll-behavior: auto;
+    }
+
+    .top-selling-card,
+    .top-selling-image,
+    .top-selling-prev,
+    .top-selling-next,
+    .top-selling-shop-btn {
+        transition: none;
+    }
+}
+
+
 
 
 
