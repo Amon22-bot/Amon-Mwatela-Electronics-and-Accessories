@@ -2476,53 +2476,20 @@ button {
 
 
 
-
 /* =========================================================
    TOP SELLING SECTION — COMPLETE RESPONSIVE CSS
 
    AM ELECTRONICS AND ACCESSORIES
 
-   GLOBAL CAROUSEL SPACING — ALL DEVICES
+   RESPONSIVE CAROUSEL SPACING — TABLETS AND PHONES
 
    SCREEN LEFT/RIGHT: 12px
    FIRST CARD LEFT INSET: 6px
    LAST CARD RIGHT INSET: 2px
    PRODUCT CARD GAP: 6px
 
+   DESKTOP/LAPTOP (ABOVE 1024px): UNCHANGED
    ========================================================= */
-
-
-/* =========================================================
-   0. GLOBAL CAROUSEL SPACING
-   ALL SCREEN SIZES
-   ========================================================= */
-
-.top-selling-section {
-    width: calc(100% - 24px) !important;
-    max-width: none !important;
-
-    margin-left: 12px !important;
-    margin-right: 12px !important;
-
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-
-    box-sizing: border-box;
-}
-
-.top-selling-slider {
-    width: 100%;
-
-    padding-left: 6px !important;
-    padding-right: 2px !important;
-
-    box-sizing: border-box;
-}
-
-.top-selling-track {
-    display: flex;
-    gap: 6px;
-}
 
 
 /* =========================================================
@@ -3143,7 +3110,6 @@ button {
     }
 
 }
-
 
 
 
