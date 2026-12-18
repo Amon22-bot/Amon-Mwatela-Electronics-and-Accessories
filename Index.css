@@ -2477,10 +2477,16 @@ button {
 
 
 
+
 /* =========================================================
    TOP SELLING SECTION — TABLET & MOBILE RESPONSIVE CSS
 
    RESPONSIVE STANDARD FOR AM ELECTRONICS HOMEPAGE SECTIONS
+
+   CAROUSEL SPACING:
+   LEFT PADDING: 12px
+   RIGHT PADDING: 2px
+   PRODUCT CARD GAP: 6px
 
    ========================================================= */
 
@@ -2496,17 +2502,19 @@ button {
     .top-selling-section {
         width: 100%;
         max-width: 100%;
-        padding-left: 6px !important;
-        padding-right: 6px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
         box-sizing: border-box;
     }
+
 
     /* Carousel container */
 
     .top-selling-slider {
         width: 100%;
-        padding-left: 6px !important;
-        padding-right: 0 !important;
+
+        padding-left: 12px !important;
+        padding-right: 2px !important;
 
         border-radius: 17px;
 
@@ -2514,9 +2522,11 @@ button {
         box-sizing: border-box;
     }
 
+
     .top-selling-heading h2 {
         font-size: 21px;
     }
+
 
     /* Carousel track */
 
@@ -2539,9 +2549,11 @@ button {
         -webkit-overflow-scrolling: touch;
     }
 
+
     .top-selling-track::-webkit-scrollbar {
         display: none;
     }
+
 
     /* Product cards */
 
@@ -2560,6 +2572,7 @@ button {
         scroll-snap-align: start;
     }
 
+
     /* Product image */
 
     .top-selling-image {
@@ -2570,6 +2583,7 @@ button {
         overflow: hidden;
     }
 
+
     .top-selling-image img {
         display: block;
         width: 100%;
@@ -2578,6 +2592,7 @@ button {
         object-fit: cover;
         object-position: center;
     }
+
 
     /* Product details */
 
@@ -2595,6 +2610,7 @@ button {
         overflow: hidden;
     }
 
+
     /* Product name — STRICTLY ONE LINE */
 
     .top-selling-details h3 {
@@ -2611,6 +2627,7 @@ button {
         margin-bottom: 3px;
     }
 
+
     /* Product description — MAXIMUM TWO LINES */
 
     .top-selling-details > p {
@@ -2624,6 +2641,7 @@ button {
         line-height: 1.4;
         margin-bottom: 4px;
     }
+
 
     /* Price container — BOTTOM LEFT */
 
@@ -2639,18 +2657,22 @@ button {
         margin-bottom: 0 !important;
     }
 
+
     .top-selling-price del {
         order: 1;
     }
+
 
     .top-selling-price .discount-badge {
         order: 2;
     }
 
+
     .top-selling-price strong,
     .top-selling-price .current-price {
         order: 3;
     }
+
 
     /* HIDE CAROUSEL ARROWS */
 
@@ -2658,6 +2680,7 @@ button {
     .top-selling-next {
         display: none !important;
     }
+
 }
 
 
@@ -2672,10 +2695,11 @@ button {
     .top-selling-section {
         width: 100%;
         max-width: 100%;
-        padding-left: 6px !important;
-        padding-right: 6px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
         box-sizing: border-box;
     }
+
 
     /* Carousel container */
 
@@ -2684,8 +2708,9 @@ button {
 
         padding-top: 12px !important;
         padding-bottom: 12px !important;
-        padding-left: 6px !important;
-        padding-right: 0 !important;
+
+        padding-left: 12px !important;
+        padding-right: 2px !important;
 
         border-radius: 15px;
 
@@ -2693,9 +2718,11 @@ button {
         box-sizing: border-box;
     }
 
+
     .top-selling-heading h2 {
         font-size: 19px;
     }
+
 
     /* Carousel track */
 
@@ -2718,9 +2745,11 @@ button {
         -webkit-overflow-scrolling: touch;
     }
 
+
     .top-selling-track::-webkit-scrollbar {
         display: none;
     }
+
 
     /* Product cards */
 
@@ -2739,6 +2768,7 @@ button {
         scroll-snap-align: start;
     }
 
+
     /* Product image */
 
     .top-selling-image {
@@ -2749,6 +2779,7 @@ button {
         overflow: hidden;
     }
 
+
     .top-selling-image img {
         display: block;
         width: 100%;
@@ -2757,6 +2788,7 @@ button {
         object-fit: cover;
         object-position: center;
     }
+
 
     /* Product details */
 
@@ -2774,6 +2806,7 @@ button {
         overflow: hidden;
     }
 
+
     /* Product name — STRICTLY ONE LINE */
 
     .top-selling-details h3 {
@@ -2790,6 +2823,7 @@ button {
         margin-bottom: 3px;
     }
 
+
     /* Product description — MAXIMUM TWO LINES */
 
     .top-selling-details > p {
@@ -2803,6 +2837,7 @@ button {
         line-height: 1.4;
         margin-bottom: 4px;
     }
+
 
     /* Price container — BOTTOM LEFT */
 
@@ -2818,18 +2853,22 @@ button {
         margin-bottom: 0 !important;
     }
 
+
     .top-selling-price del {
         order: 1;
     }
+
 
     .top-selling-price .discount-badge {
         order: 2;
     }
 
+
     .top-selling-price strong,
     .top-selling-price .current-price {
         order: 3;
     }
+
 
     /* HIDE CAROUSEL ARROWS */
 
@@ -2837,6 +2876,7 @@ button {
     .top-selling-next {
         display: none !important;
     }
+
 }
 
 
@@ -2851,12 +2891,14 @@ button {
     .top-selling-section {
         width: 100%;
         max-width: 100%;
-        padding-left: 6px !important;
-        padding-right: 6px !important;
+
+        padding-left: 0 !important;
+        padding-right: 0 !important;
 
         overflow: hidden;
         box-sizing: border-box;
     }
+
 
     /* Section header */
 
@@ -2867,13 +2909,16 @@ button {
         margin-bottom: 10px;
     }
 
+
     .top-selling-heading h2 {
         font-size: 18px;
     }
 
+
     .top-selling-shop-btn {
         font-size: 13px;
     }
+
 
     /* Carousel container */
 
@@ -2882,8 +2927,9 @@ button {
 
         padding-top: 10px !important;
         padding-bottom: 10px !important;
-        padding-left: 6px !important;
-        padding-right: 0 !important;
+
+        padding-left: 12px !important;
+        padding-right: 2px !important;
 
         margin: 0;
 
@@ -2892,6 +2938,7 @@ button {
         overflow: hidden;
         box-sizing: border-box;
     }
+
 
     /* Carousel track */
 
@@ -2916,9 +2963,11 @@ button {
         align-items: stretch;
     }
 
+
     .top-selling-track::-webkit-scrollbar {
         display: none;
     }
+
 
     /* Uniform product cards */
 
@@ -2940,6 +2989,7 @@ button {
         scroll-snap-align: start;
     }
 
+
     /* Product image */
 
     .top-selling-image {
@@ -2950,6 +3000,7 @@ button {
         overflow: hidden;
     }
 
+
     .top-selling-image img {
         display: block;
         width: 100%;
@@ -2958,6 +3009,7 @@ button {
         object-fit: cover;
         object-position: center;
     }
+
 
     /* Compact product details */
 
@@ -2975,6 +3027,7 @@ button {
         overflow: hidden;
     }
 
+
     /* Product name — STRICTLY ONE LINE */
 
     .top-selling-details h3 {
@@ -2990,6 +3043,7 @@ button {
 
         margin-bottom: 3px;
     }
+
 
     /* Product description — MAXIMUM TWO LINES */
 
@@ -3007,6 +3061,7 @@ button {
         margin-bottom: 4px;
     }
 
+
     /* Price container — BOTTOM LEFT */
 
     .top-selling-price {
@@ -3023,6 +3078,7 @@ button {
         flex-shrink: 0;
     }
 
+
     /* Original price */
 
     .top-selling-price del {
@@ -3030,12 +3086,14 @@ button {
         font-size: 10px;
     }
 
+
     /* Discount badge */
 
     .top-selling-price .discount-badge {
         order: 2;
         font-size: 10px;
     }
+
 
     /* Current price */
 
@@ -3045,12 +3103,14 @@ button {
         font-size: 14px;
     }
 
+
     /* HIDE CAROUSEL ARROWS */
 
     .top-selling-prev,
     .top-selling-next {
         display: none !important;
     }
+
 }
 
 
@@ -3062,11 +3122,13 @@ button {
 
 @media (max-width: 380px) {
 
+
     /* Carousel container */
 
     .top-selling-slider {
         border-radius: 10px;
     }
+
 
     /* Product cards */
 
@@ -3074,12 +3136,14 @@ button {
         height: 235px;
     }
 
+
     /* Product image */
 
     .top-selling-image {
         height: 120px;
         flex: 0 0 120px;
     }
+
 
     /* Product details */
 
@@ -3090,17 +3154,20 @@ button {
         padding: 6px 7px;
     }
 
+
     /* Product name */
 
     .top-selling-details h3 {
         font-size: 12px;
     }
 
+
     /* Product description */
 
     .top-selling-details > p {
         font-size: 10px;
     }
+
 
     /* Current price */
 
@@ -3109,13 +3176,17 @@ button {
         font-size: 13px;
     }
 
+
     /* HIDE CAROUSEL ARROWS */
 
     .top-selling-prev,
     .top-selling-next {
         display: none !important;
     }
+
 }
+
+
 
 
 
